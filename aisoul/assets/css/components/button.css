@@ -1,0 +1,136 @@
+.btn-col-wrap { margin-top: 20px; display: flex; justify-content: end; gap: 10px; } 
+.btn-col-wrap .ec-base-button,
+.btn-col-wrap .ec-base-button a { margin: 0 !important; } 
+.btnClose:after, .btnClose:before { display: none; }  
+#contents .ec-base-layer .btnClose,
+#popup .btnClose,
+.btnClose { top: 10px !important; right: 10px !important; transform: rotate(0) !important; width: 40px !important; height: 40px !important; padding: 0 !important; background: url(https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/cart-popup-close-btn.svg); } 
+
+.ec-base-prdInfo .btnDelete {
+    width: 24px;
+    height: 24px;
+    background: url(https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/close-icon.svg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    transform: rotate(0);
+}
+.ec-base-prdInfo .btnDelete::after,
+.ec-base-prdInfo .btnDelete::before {
+    display: none;
+}
+.ec-base-fold.theme1 > .title:after {
+    width: 16px;
+    height: 16px;
+    border: none;
+    transform: rotate(0deg) !important;
+    background: url(https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/select-ico.svg);
+}
+.ec-base-fold.theme1.selected > .title:after {
+    transform: rotate(180deg) !important;
+}
+
+/* normalFix, btnNormal, submitFix, btnSubmit */
+#wrap .btnNormal.sizeS,
+#wrap .btnNormal.sizeM,
+#wrap .btnNormal.sizeL,
+#wrap .btnSubmit.sizeS,
+#wrap .btnSubmit.sizeM,
+#wrap .btnSubmit.sizeL,
+#wrap .btnNormalFix.sizeS,
+#wrap .btnNormalFix.sizeM,
+#wrap .btnNormalFix.sizeL,
+#wrap .btnSubmitFix.sizeS,
+#wrap .btnSubmitFix.sizeM,
+#wrap .btnSubmitFix.sizeL,
+.ec-base-button .btnNormal.sizeS,
+.ec-base-button .btnNormal.sizeM,
+.ec-base-button .btnNormal.sizeL,
+.ec-base-button .btnSubmit.sizeS,
+.ec-base-button .btnSubmit.sizeM,
+.ec-base-button .btnSubmit.sizeL,
+.ec-base-button .btnNormalFix.sizeS,
+.ec-base-button .btnNormalFix.sizeM,
+.ec-base-button .btnNormalFix.sizeL,
+.ec-base-button .btnSubmitFix.sizeS,
+.ec-base-button .btnSubmitFix.sizeM,
+.ec-base-button .btnSubmitFix.sizeL,
+#wrap .sub_sold { display: inline-flex; justify-content: center; align-items: center; height: auto; border-radius: 8px; transition: all .3s; }
+/* 최소 폭은 크기별(sizeS 40 · sizeM 70 · sizeL 100, 아래 'sizeS/M/L')로 정한다. 공통 105px 는 품절 표시에만 둔다 */
+#wrap .sub_sold { min-width: 105px; }
+
+/* disabled — Normal · Submit 모두 같은 모양(회색 바탕 · 회색 테두리)으로 두고 hover 를 막는다
+   :disabled:hover 가 아래 hover 규칙보다 우선순위가 높아 배경이 바뀌지 않는다 */
+#wrap .btnNormal.sizeS:disabled,
+#wrap .btnNormal.sizeS:disabled:hover,
+#wrap .btnNormal.sizeM:disabled,
+#wrap .btnNormal.sizeM:disabled:hover,
+#wrap .btnNormal.sizeL:disabled,
+#wrap .btnNormal.sizeL:disabled:hover,
+#wrap .btnSubmit.sizeS:disabled,
+#wrap .btnSubmit.sizeS:disabled:hover,
+#wrap .btnSubmit.sizeM:disabled,
+#wrap .btnSubmit.sizeM:disabled:hover,
+#wrap .btnSubmit.sizeL:disabled,
+#wrap .btnSubmit.sizeL:disabled:hover,
+#wrap .btnNormalFix.sizeS:disabled,
+#wrap .btnNormalFix.sizeS:disabled:hover,
+#wrap .btnNormalFix.sizeM:disabled,
+#wrap .btnNormalFix.sizeM:disabled:hover,
+#wrap .btnNormalFix.sizeL:disabled,
+#wrap .btnNormalFix.sizeL:disabled:hover,
+#wrap .btnSubmitFix.sizeS:disabled,
+#wrap .btnSubmitFix.sizeS:disabled:hover,
+#wrap .btnSubmitFix.sizeM:disabled,
+#wrap .btnSubmitFix.sizeM:disabled:hover,
+#wrap .btnSubmitFix.sizeL:disabled,
+#wrap .btnSubmitFix.sizeL:disabled:hover
+ { border-color: var(--gray-3); color: var(--gray-4); background-color: var(--gray-1); cursor: default; } 
+
+/* normal */
+#wrap .btnNormal.sizeS,
+#wrap .btnNormal.sizeM,
+#wrap .btnNormal.sizeL,
+#wrap .btnNormalFix.sizeS,
+#wrap .btnNormalFix.sizeM,
+#wrap .btnNormalFix.sizeL { border: 1px solid var(--gray-3); color: var(--black); background-color: #fff; } 
+
+#wrap .btnNormal.sizeS:hover,
+#wrap .btnNormal.sizeM:hover,
+#wrap .btnNormal.sizeL:hover,
+#wrap .btnNormalFix.sizeS:hover,
+#wrap .btnNormalFix.sizeM:hover,
+#wrap .btnNormalFix.sizeL:hover { background-color: var(--gray-1); } 
+
+/* submit */
+#wrap .btnSubmit.sizeS,
+#wrap .btnSubmit.sizeM,
+#wrap .btnSubmit.sizeL,
+#wrap .btnSubmitFix.sizeS,
+#wrap .btnSubmitFix.sizeM,
+#wrap .btnSubmitFix.sizeL { border: 1px solid var(--main-color); color: #fff; background-color: var(--main-color); } 
+
+#wrap .btnSubmit.sizeS:hover,
+#wrap .btnSubmit.sizeM:hover,
+#wrap .btnSubmit.sizeL:hover,
+#wrap .btnSubmitFix.sizeS:hover,
+#wrap .btnSubmitFix.sizeM:hover,
+#wrap .btnSubmitFix.sizeL:hover { background-color: var(--sub-color); } 
+
+/* sizeS */
+#wrap button.sizeS,
+#wrap a.sizeS { min-width: 40px; padding: 9px 10px 9px 10px; font-size: 14px; font-weight: 600; line-height: 150%; } 
+
+/* sizeM */
+#wrap button.sizeM,
+#wrap a.sizeM { min-width: 70px; padding: 11px 12px 11px 12px; font-size: 16px; font-weight: 700; line-height: 150%; } 
+
+/* sizeL */
+#wrap button.sizeL,
+#wrap a.sizeL { min-width: 100px; padding: 13px 20px 13px 20px; font-size: 18px; font-weight: 600; line-height: 150%; } 
+
+
+
+/* other */
+.btn-small { display: flex; justify-content: center; align-items: center; width: 80px; min-width: 40px; padding: 8px 8px 10px 8px; border-radius: 6px; border: 1px solid var(--gray-3-cccccc, #CCC); background: #FFF; font-size: 14px; font-weight: 500; line-height: 150%; /* 21px */
+ letter-spacing: -0.28px; } 
+.btn-small:hover { background-color: var(--gray-1); } 

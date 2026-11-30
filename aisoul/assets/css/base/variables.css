@@ -1,0 +1,25 @@
+/* root 모음 */
+
+:root {
+    --black: #212121;
+    --main-color: #FB5800;
+    --sub-color: #E04300;
+    --red: #FD3153;
+    --blue: #0083FF;
+    --ai-bg: linear-gradient(160deg, #454EFF 0%, #B832E8 60%, #45B1FF 100%);
+
+    --gray-1: #F2F2F2;
+    --gray-2: #E6E6E6;
+    --gray-3: #CCCCCC;
+    --gray-4: #B3B3B3;
+    --gray-5: #999999;
+    --gray-6: #808080;
+    --gray-7: #666666;
+    --gray-8: #4D4D4D;
+    --gray-9: #333333;
+
+    --max-container: 1200px;
+
+    --sub-header-height: 0px;
+    --custom-header-height: 0px;
+}

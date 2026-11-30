@@ -1,0 +1,25 @@
+/*******************************
+
+공통 탭
+
+*******************************/
+.tab-menu {
+    display: flex;
+}
+.tab-menu li button {
+    width: 100%;
+    text-align: center;
+}
+.tab-menu .active button {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -0.28px;
+    color: var(--black);
+}
+.tab-contents {
+    display: none;
+}
+.tab-contents.active {
+    display: block;
+}

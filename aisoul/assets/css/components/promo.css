@@ -1,0 +1,587 @@
+/***************************************************
+
+타임핫딜
+
+***************************************************/
+
+.promo-timedeal-intro-area { padding-bottom: 80px; background: url(https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/promo-timedeal-bg.png); background-position: center center; background-size: cover; } 
+.promo-timedeal-logo { display: flex; justify-content: center; padding: 50px 0; } 
+.promo-timedeal-tab.tab-wrap ul { display: flex; gap: 10px; scrollbar-width: none; -ms-overflow-style: none; } 
+.promo-timedeal-tab.tab-wrap ul::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, iOS */
+}
+.promo-timedeal-tab.tab-wrap ul li { display: flex; flex: 1; align-items: center; gap: 10px; padding: 5px 6px; border-radius: 8px; background-color: rgba(255, 255, 255, 0.2); backdrop-filter: blur(15px); cursor: pointer; transition: all .3s; } 
+.promo-timedeal-tab.tab-wrap ul li:hover,
+.promo-timedeal-tab.tab-wrap ul li.active { background-color: #fff; } 
+.promo-timedeal-tab.tab-wrap ul li span { font-size: 16px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.32px; color: #fff; transition: all .3s; } 
+.promo-timedeal-tab.tab-wrap ul li:hover span,
+.promo-timedeal-tab.tab-wrap ul li.active span { color: var(--black); } 
+.promo-timedeal-contents-wrap.tab-contents-area { position: relative; z-index: 10; margin-top: -50px; padding-top: 60px; border-radius: 40px 40px 0 0; background: #fff; } 
+
+#container .promo-timedeal-prod.ec-base-product .final-price {
+    transform: translateY(1px);
+    font-size: 32px;
+    color: var(--red);
+}
+
+@media screen and (max-width: 1080px){
+ .promo-timedeal-intro-area { padding-bottom: 56px; } 
+ .promo-timedeal-logo { padding: 36px 0 30px 0; } 
+ .promo-timedeal-logo figure { width: 225px; } 
+ .promo-timedeal-tab.tab-wrap ul li { flex: none; padding: 5px 20px 5px 5px; } 
+ .promo-timedeal-tab.tab-wrap ul li span { white-space: nowrap; font-size: 14px; } 
+ .promo-timedeal-tab.tab-wrap ul li i { width: 32px; height: 32px; } 
+ .promo-timedeal-tab.tab-wrap ul { overflow-x: auto; min-width: 0; } 
+ .promo-timedeal-tab.tab-wrap { } 
+ .promo-timedeal-contents-wrap.tab-contents-area { margin-top: -21px; padding-top: 20px; border-radius: 20px 20px 0 0; } 
+ #container .promo-timedeal-contents-wrap.tab-contents-area .ec-base-product ul.grid4 > li { width: calc((100% - 40px) / 3); } 
+ }
+
+@media screen and (max-width: 768px){
+.promo-timedeal-intro-area { padding-bottom: 34px; }
+ #container .promo-timedeal-contents-wrap.tab-contents-area .ec-base-product ul.grid4 > li {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--gray-2);
+}
+ #container .promo-timedeal-contents-wrap.tab-contents-area .ec-base-product ul.grid4 > li .thumbnail {
+    border-radius: 0;
+    border: none;
+}
+ #container .promo-timedeal-contents-wrap.tab-contents-area .ec-base-product ul.grid4 > li + li { margin-top: 24px; } 
+ #container .promo-timedeal-contents-wrap.tab-contents-area .ec-base-product .prdList .description .name a span:not(.title) .timedeal-name { display: inline !important; margin-right: 5px; } 
+ #container .promo-timedeal-contents-wrap.tab-contents-area .ec-base-product .prdList .description .name span:not(.title) .timedeal-name { display: inline !important; margin-right: 5px; } 
+
+  #container .promo-timedeal-contents-wrap.tab-contents-area .ec-base-product .prdList .description .name span:not(.title) {
+    display: block;
+ }
+ }
+
+
+/***************************************************
+
+다품목 할인관 :: 혜택 안내
+
+***************************************************/
+#wrap:has( .multi-discount-wrap) { overflow: visible; }
+.df-bannermanager-multi-sale-banner > div { height: 100%; } 
+.multi-discount-visual-mo { display: none; }
+.multi-discount-visual img { object-fit: cover; display: block; width: 100%; height: 100%; } 
+.multi-discount-wrap { overflow: visible; position: relative; margin-top: -65px; border-radius: 40px 40px 0 0; background: #fff; } 
+.multi-discount-nav {
+    border-bottom: 1px solid var(--gray-2);
+}
+.multi-discount-nav .inner { display: flex; justify-content: center; } 
+.multi-discount-nav .inner a { display: block; width: 250px; padding: 16px 20px; text-align: center; font-size: 16px; font-weight: 500; line-height: 150%; letter-spacing: -0.36px; color: var(--gray-6); } 
+.multi-discount-nav .inner a.is-active { border-bottom: 2px solid var(--black); font-weight: 700; color: var(--black); } 
+.multi-discount-nav .inner a:hover { color: var(--black); } 
+
+.multi-discount-nav.is-fixed {
+    position: fixed;
+    top: var(--custom-header-height);
+    z-index: 101;
+    width: 100%;
+    background-color: #fff;
+}
+
+.multi-discount-nav.is-fixed { position: fixed; left: 0; top: var(--custom-header-height); z-index: 100; width: 100%; }
+.multi-discount-nav.is-fixed.is-category-active { transform: translateY(-100%); }
+.multi-shop-category { white-space: nowrap; }
+.multi-shop-category-wrap.is-fixed { position: fixed; left: 0; top: var(--multi-category-top); z-index: 999; max-width: 100%; width: 100%; border-bottom: 1px solid var(--gray-2); background-color: #fff; }
+.multi-shop-category-wrap.is-fixed .multi-shop-category {
+    border-bottom: none;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-bottom: 0 !important;
+}
+
+.multi-shop-products__sort .custom-select {
+    position: relative;
+    width: auto !important;
+    height: auto;
+    padding: 0;
+    border: none;
+}
+.multi-shop-products__sort .custom-select .custom-select-default {
+    padding: 0;
+    max-width: unset;
+    min-width: unset;
+    width: auto;
+    height: auto;
+}
+.multi-shop-products__sort .custom-select .custom-select-default span {
+    font-weight: 500;
+    color: var(--gray-7);
+}
+.multi-shop-products__sort .custom-select-options {
+    min-width: 120px;
+    left: auto;
+    right: 0;
+    z-index: 1000;
+}
+
+@media screen and (max-width: 1080px) {
+    .multi-discount-nav.is-fixed {
+        top: var(--sub-header-height);
+    }
+}
+
+/* 다품목 구매 혜택 */
+.multi-discount-content .inner { display: flex; flex-direction: column; gap: 80px; padding: 80px 0 0 0; } 
+.multi-section-title-wrap {
+    margin-bottom: 30px;
+}
+.multi-section-title { margin-bottom: 6px; font-size: 20px; font-weight: 700; line-height: 150%; letter-spacing: -0.36px; } 
+.multi-section-desc {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 150%;
+    letter-spacing: -0.32px;
+    color: var(--gray-7);
+}
+.multi-benefit__list { display: flex; gap: 16px; } 
+.multi-benefit__list { display: flex; gap: 16px; } 
+.multi-benefit__list .multi-benefit-card { display: flex; flex-direction: column; flex: 1; padding: 20px; border-radius: 10px; border: 1px solid var(--gray-1); box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1); } 
+.multi-benefit-card__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; } 
+.multi-benefit-card__head h4 { font-size: 20px; font-weight: 600; line-height: 150%; letter-spacing: -0.4px; } 
+.multi-benefit-card__head figure { display: flex; margin: 0; } 
+.multi-benefit-card__condition span { font-size: 14px; font-weight: 400; line-height: 150%; letter-spacing: -0.28px; color: var(--gray-6); } 
+.multi-benefit-card__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; } 
+.multi-benefit-card__row + .multi-benefit-card__row { border-top: 1px solid var(--gray-2); } 
+.multi-benefit-card__value { font-size: 16px; font-weight: 700; line-height: 150%; letter-spacing: -0.32px; color: #EA3F61; } 
+.multi-benefit-card__value.blue { color: #2196F5; } 
+.multi-benefit-card__value.puple { max-width: 150px; color: #AD4BEE; } 
+.multi-benefit-card__condition { min-width: 180px; } 
+.multi-benefit-card__amount { text-align: right; } 
+.multi-package-card__benefit-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; } 
+.multi-package-card__benefit-wrap p, .multi-package-card__benefit-wrap span { display: inline; } 
+.multi-package-card__benefit-wrap span { color: var(--main-color); } 
+
+/* 다품목 혜택 타임라인 */
+.multi-timeline__list { display: flex; align-items: center; gap: 20px; margin-bottom: 16px; } 
+.multi-timeline__list .multi-timeline__item { display: flex; flex-direction: column; align-items: center; flex: 1; padding: 20px; border-radius: 20px; border: 1px solid var(--gray-1); background-color: #f7f7f7; } 
+.multi-timeline__icon { margin: 10px 0 16px 0; } 
+.multi-timeline__title { display: block; margin-bottom: 4px; font-size: 18px; font-weight: 700; line-height: 150%; letter-spacing: -0.36px; } 
+.multi-timeline__desc { font-size: 14px; font-weight: 400; line-height: 150%; letter-spacing: -0.28px; color: var(--gray-6); } 
+.multi-timeline__notice { font-size: 12px; font-weight: 400; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-5); } 
+
+/* 다품목 패키지 조합 담으러 가기 */
+.multi-pakage__list-wrap { position: relative; margin-bottom: 40px; } 
+.multi-package__list { overflow: hidden; margin-bottom: 30px; } 
+.multi-package__list .swiper-wrapper { align-items: stretch; } 
+.multi-package-arrow { position: absolute; top: 50%; transform: translateY(-50%); cursor: pointer; } 
+.multi-package-arrow.multi-package-arrow__prev { left: -40px; } 
+.multi-package-arrow.multi-package-arrow__next { right: -40px; } 
+.multi-package-arrow.swiper-button-disabled { opacity: 0.3; cursor: unset; } 
+.multi-package__pagination { display: flex; justify-content: center; gap: 6px; } 
+.multi-package__pagination span { display: block; width: 8px; height: 8px; background-color: var(--black); opacity: 0.2; } 
+.multi-package__pagination span.swiper-pagination-bullet-active { opacity: 1; } 
+
+.multi-package-card { overflow: hidden; height: auto !important; border-radius: 10px; border: 1.5px solid var(--gray-2); } 
+.multi-package-card__thumb { overflow: hidden; display: flex; align-items: center; height: 224px; min-height: 224px; } 
+.multi-package-card__thumb img { display: block; object-fit: cover; width: 100%; height: 100%; } 
+.multi-package-card__body { margin-top: 12px; padding: 0 14px 14px; } 
+.multi-pakage-card__badge { margin-bottom: 4px; } 
+.multi-package-card__condition { margin-bottom: 6px; font-size: 14px; font-weight: 500; line-height: 150%; letter-spacing: -0.28px; } 
+.multi-package-card__price { display: flex; margin-bottom: 8px; font-size: 24px; font-weight: 700; line-height: 100%; letter-spacing: -0.48px; } 
+.multi-package-card__price span { font-size: 16px; font-weight: 700; line-height: 150%; letter-spacing: -0.32px; } 
+.multi-package-card__benefit { font-size: 14px; font-weight: 600; line-height: 150%; letter-spacing: -0.28px; color: var(--main-color); } 
+.multi-package-card__benefit { display: flex; flex-direction: column; gap: 6px; } 
+.multi-package-card__benefit strong { display: flex; align-items: center; gap: 6px; } 
+.multi-pakage-mixture { margin-bottom: 16px; font-size: 14px; font-weight: 400; line-height: 150%; letter-spacing: -0.28px; color: var(--gray-7); } 
+.multi-pakage-name { margin-bottom: 20px; font-size: 20px; font-weight: 700; line-height: 150%; letter-spacing: -0.4px; } 
+.multi-pakage-ico {
+    display: flex;
+}
+.multi-package-card__body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; margin-top: 12px; padding: 0 14px 14px; } 
+.multi-package-card__link { display: flex; flex-direction: column; height: 100%; } 
+.multi-pakage-buy-btn { margin-top: 16px; } 
+
+/* 유의사항 */
+.multi-notice { margin-bottom: 40px; padding: 16px; border-radius: 10px; background-color: #f5f5f5; } 
+.multi-notice__title { margin-bottom: 8px; padding-left: 8px; font-size: 14px; font-weight: 700; line-height: 150%; letter-spacing: -0.28px; } 
+.multi-notice__list { padding-left: 8px; } 
+.multi-notice__list li { position: relative; font-size: 12px; font-weight: 700; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-7); } 
+.multi-notice__list li + li { margin-top: 4px; } 
+.multi-notice__list li:before { content: ""; display: block; position: absolute; left: -8px; top: 50%; transform: translateY(-50%); width: 3px; height: 3px; border-radius: 100%; background-color: var(--gray-7); } 
+.multi-faq-link { display: flex; justify-content: center; } 
+.multi-faq-link a { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--gray-3); font-size: 16px; font-weight: 600; line-height: 150%; letter-spacing: -0.32px; } 
+
+/***************************************************
+
+다품목 할인관 :: 다품목 쇼핑
+
+***************************************************/
+
+/* 상단 검색 영역 및 sort 영역 */
+.multi-shop .multi-shop-inner { padding: 60px 0 120px 0; } 
+#container .multi-sale-prod-list-wrap .prdList { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 20px; } 
+#contents .multi-shop-search__input { border-color: var(--gray-2); } 
+.multi-shop-filter__title { margin-bottom: 16px; font-size: 16px; font-weight: 700; line-height: 150%; letter-spacing: -0.32px; } 
+.multi-shop-search { position: relative; margin-bottom: 30px; } 
+.multi-shop-search__button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); } 
+.multi-shop-search__button span { display: flex; } 
+.multi-shop-category-wrap {
+    position: relative;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+.multi-shop-category {
+    overflow-x: hidden;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: auto;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+    white-space: nowrap;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--gray-2);
+} 
+.multi-shop-category::-webkit-scrollbar {
+    display: none;
+}
+
+.multi-shop-category > * {
+    flex-shrink: 0;
+}
+
+.multi-shop-category.is-dragging {
+    cursor: grabbing;
+}
+.m-multi-category-arrow-wrap {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+.multi-shop-category__item { min-width: auto; padding: 10px 16px; font-size: 18px; font-weight: 400; line-height: 150%; letter-spacing: -0.32px; color: var(--gray-6); transition: all .3s; } 
+.multi-shop-category__item:hover { font-weight: 700; color: var(--black) !important; } 
+.multi-shop-category__item.is-active { border-bottom: 2px solid var(--black); font-weight: 700; color: var(--black) !important;} 
+.multi-shop-products__head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 20px; } 
+.multi-shop-products__count { font-size: 14px; font-weight: 500; line-height: 150%; letter-spacing: -0.28px; color: var(--gray-5); } 
+.multi-shop-products__count strong { color: var(--gray-8); } 
+
+.multi-shop-products__sort-button { display: flex; align-items: center; gap: 10px; font-size: 14px; font-style: normal; font-weight: 500; line-height: 150%; letter-spacing: -0.28px; color: var(--gray-7); } 
+.multi-shop-products__sort-button i { display: flex; } 
+
+/* 하단 상품 선택 영역 */
+.multi-shop-layout { display: flex; align-items: flex-start; gap: 40px; } 
+/* 상품 영역은 남는 폭을 전부 차지한다. flex 기본값(0 1 auto)이면 폭이 내용으로 정해져서,
+   검색 결과가 없어 폴백 한 줄만 남으면 253px 까지 줄어든다(실측).
+   폴백에는 이미 grid-column: 1 / -1 이 걸려 있어 컨테이너 폭이 문제였다.
+   상품이 있을 때 폭(780px = 1200 - gap 40 - 카트 380)은 그대로다.
+   min-width: 0 은 그리드 내용이 넘칠 때 flex 아이템이 밀려나지 않게 한다 */
+.multi-shop-products { flex: 1; min-width: 0; } 
+
+/* 장바구니 */
+/* 카트 폭은 고정이다. min-width 만 두면 담긴 상품명 길이만큼 늘어나
+   상품 영역을 밀어낸다 — 실측: 상품 하나 담자 카트 380 -> 683,
+   상품 영역 780 -> 477, 그리드 컬럼 246 -> 145px.
+   flex 컨테이너에서 줄어들지도 않게 area 도 고정한다.
+   모바일(768 이하)에서는 아래에서 position: fixed 바텀시트로 덮어쓴다 */
+.multi-cart-area { flex: none; position: sticky; top: 160px; z-index: 999; } 
+/* 담을 상품이 없는 패키지의 담기 버튼 */
+.multi-pakage-buy-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* [FRONT 수정] 품목(옵션)별 목록이라 같은 상품이 여러 번 뜬다. 옵션으로 구분한다 */
+.multi-product-option { margin: 4px 0 8px; font-size: 13px; line-height: 150%; color: var(--gray-6); }
+.multi-cart-product__option { margin: 0 0 2px 0; font-size: 12px; line-height: 150%; color: var(--gray-5); }
+
+/* [FRONT 수정] 품절 상품 — 고르지 못하게 막고 그 이유를 보여준다.
+   담기까지 가면 카페24가 422 로 거절하는데 어느 상품인지 화면에 안 나온다.
+   이미지 전체를 반투명 검정으로 덮고 가운데에 '품절'.
+   JS 는 카드에 is-soldout 만 붙이고 막은 여기서 그린다(.thumbnail 은 ec-base 가 이미 relative).
+   체크박스(z-index 100)까지 덮고, 누름은 통과시켜 상세로 가는 링크는 그대로 산다 —
+   체크박스는 JS 가 disabled 로 막아 둔다 */
+.multi-sale-prod-list-wrap .prdList > li.is-soldout .thumbnail::after { content: '품절'; position: absolute; inset: 0; z-index: 101; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(0, 0, 0, .5); font-size: 18px; font-weight: 700; color: #fff; pointer-events: none; }
+.multi-cart { width: 380px; } 
+.multi-cart-inner { overflow: hidden; width: 100%; padding-bottom: 24px; border-radius: 10px; border: 1px solid var(--gray-3); } 
+.multi-product-check {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    z-index: 100;
+    padding: 10px 16px 16px 10px;
+    cursor: pointer;
+}
+#container .ec-base-product .prdList .icon:has( figure) { display: flex; } 
+.multi-cart__head { display: flex; justify-content: space-between; padding: 16px 20px; background-color: var(--black); } 
+.multi-cart__wrap { margin-top: 24px; padding: 0 20px; } 
+.multi-cart__wrap:has( .multi-cart-products) { position: relative; } 
+/* [FRONT 수정] 아래 2줄. 아래 흐림을 늘 켜 두지 않고, 선택 상품 목록에 스크롤이 남았을 때만
+   JS(multi_discount_shop.js updateCartFade)가 is-scroll-more 를 붙여 켠다. 원래는 display: block */
+.multi-cart__wrap:has( .multi-cart-products):after { content: ""; display: none; position: absolute; left: 0; bottom: 0; width: 100%; height: 50px; background: linear-gradient(0deg, white, transparent); pointer-events: none; }
+.multi-cart__wrap.is-scroll-more:after { display: block; }
+.multi-cart-select { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; } 
+.multi-cart__count { font-size: 18px; font-weight: 700; line-height: 100%; letter-spacing: -0.36px; color: #fff; } 
+.multi-cart__total { display: flex; align-items: end; font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 18px; font-weight: 700; line-height: 100%; letter-spacing: -0.36px; color: #fff; } 
+.multi-cart__total span { font-size: 14px; font-weight: 400; } 
+.multi-cart__wrap { margin-top: 24px; } 
+.multi-cart-product { display: flex; gap: 8px; padding: 10px; border-radius: 8px; border: 1px solid var(--gray-2); } 
+.multi-cart-product + .multi-cart-product { margin-top: 10px; }
+/* [FRONT 수정] 카트 상품 오른쪽 위 X(삭제). 마크업엔 버튼이 있는데 모양이 없다.
+   체크 해제는 카트에 남기고 계산에서만 빼므로, 카트에서 빼는 길은 이 버튼이다.
+   이름이 X 밑으로 파고들지 않게 정보 칸 오른쪽을 비운다 (1200 이하에서 카드 padding 을 덮어써서 카드 쪽엔 두지 않는다) */
+.multi-cart-product { position: relative; }
+.multi-cart-product__info { padding-right: 20px; }
+.multi-cart-product__remove { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+.multi-cart-product__remove::before,
+.multi-cart-product__remove::after { content: ''; position: absolute; top: 50%; left: 50%; width: 12px; height: 1.5px; border-radius: 1px; background-color: var(--gray-5); }
+.multi-cart-product__remove::before { transform: translate(-50%, -50%) rotate(45deg); }
+.multi-cart-product__remove::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.multi-cart-product__remove:hover::before,
+.multi-cart-product__remove:hover::after { background-color: var(--black); }
+.multi-cart-select__all span { font-size: 14px; font-weight: 700; line-height: 150%; letter-spacing: -0.28px; } 
+.multi-cart-select__all { display: flex; align-items: center; gap: 8px; } 
+.multi-cart-select__all .multi-cart-select__checkbox { display: none; } 
+.multi-cart-select__count { font-size: 14px; font-weight: 600; line-height: 100%; letter-spacing: -0.28px; color: vaR(--gray-5); } 
+.multi-cart-select__count strong { color: var(--black); } 
+.multi-cart-product__thumb { overflow: hidden; min-width: 100px; width: 100px; height: 100px; margin-right: 4px; border-radius: 4px; border: 1px solid var(--gray-2); } 
+.multi-cart-product__thumb a img { object-fit: cover; width: 100%; height: 100%; }
+.multi-cart-product__name { margin-bottom: 10px; font-size: 12px; font-weight: 400; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-7); } 
+.multi-cart-product__regular-price del { display: flex; font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 14px; font-weight: 400; line-height: 100%; letter-spacing: -0.28px; text-decoration-line: line-through; color: var(--gray-4); } 
+.multi-cart-product__discount { display: inline-flex; font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 12px; font-weight: 600; line-height: 100%; letter-spacing: -0.36px; color: var(--red); } 
+.multi-cart-product__discount span { font-size: 18px; font-weight: 700; } 
+.multi-cart-product__sale-price { display: inline-flex; font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 12px; font-weight: 600; line-height: 100%; letter-spacing: -0.36px; } 
+.multi-cart-product__sale-price span { font-size: 18px; font-weight: 700; } 
+
+.multi-cart-summary__head { display: flex; justify-content: space-between; margin-bottom: 10px; } 
+.multi-cart-summary__title { font-size: 14px; font-weight: 700; line-height: 150%; letter-spacing: -0.28px; } 
+.multi-cart-summary__head-price { display: flex; align-items: center; font-size: 14px; font-weight: 400; letter-spacing: -0.28px; } 
+.multi-cart-summary__head-price.accent {
+    color: var(--red);
+}
+.multi-cart-summary__head-price span { font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 18px; font-weight: 700; line-height: 100%; letter-spacing: -0.36px; } 
+.multi-cart-summary__label-info {
+    display: flex;
+    gap: 3.5px;
+}
+.multi-cart-summary__info {
+    display: inline-flex;
+}
+.multi-cart-summary__title {
+    display: flex;
+    gap: 3.5px;
+}
+
+.multi-cart-products { overflow-y: scroll; max-height: 386px; } 
+.multi-cart-products::-webkit-scrollbar { width: 5px; } 
+.multi-cart-products::-webkit-scrollbar-thumb { background-color: var(--gray-3); border-radius: 999px; } 
+.multi-cart-products::-webkit-scrollbar-track { background: transparent; } 
+
+.multi-cart-summary { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e5e5e5; } 
+.multi-cart-summary__main-row,
+.multi-cart-summary__row { display: flex; justify-content: space-between; margin-bottom: 6px; } 
+.multi-cart-summary__row:has(~.multi-cart-summary__row.multi-cart-summary__row--sub) { margin-bottom: 0; } 
+.multi-cart-summary__main-row dt,
+.multi-cart-summary__row dt { font-size: 14px; font-weight: 400; line-height: 150%; letter-spacing: -0.28px; color: var(--gray-8); } 
+.multi-cart-summary__main-row dd,
+.multi-cart-summary__row .multi-cart-summary__sub-row dd,
+.multi-cart-summary__row .multi-cart-summary__label-info~dd { display: flex; align-items: center; font-size: 12px; font-weight: 400; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-7); } 
+.multi-cart-summary__main-row dd span,
+.multi-cart-summary__row .multi-cart-summary__label-info~dd span { font-size: 14px; font-weight: 600; line-height: 100%; letter-spacing: -0.28px; } 
+
+.multi-cart-summary__row:has( .multi-cart-summary__main-row) { display: block !important; } 
+
+.multi-cart-summary__row .multi-cart-summary__sub-row,
+.multi-cart-summary__row~.multi-cart-summary__row--sub { display: flex; justify-content: space-between; padding-left: 10px; font-size: 12px; font-weight: 400; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-6); } 
+.multi-cart-summary__row .multi-cart-summary__sub-row dt,
+.multi-cart-summary__row~.multi-cart-summary__row--sub dt { font-size: 12px; font-weight: 400; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-6); } 
+.multi-cart-summary__list { display: flex; flex-direction: column; gap: 10px; } 
+
+.multi-cart-gift__list li { font-size: 12px; font-weight: 400; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-6); } 
+.multi-cart-gift__list li + li { margin-top: 6px; } 
+
+.multi-cart-final { display: flex; justify-content: space-between; align-items: center; } 
+.multi-cart-final__label { font-size: 14px; font-weight: 700; line-height: 150%; letter-spacing: -0.28px; } 
+.multi-cart-final__price { display: flex; align-items: center; gap: 2px; } 
+.multi-cart-final__price strong { font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 28px; font-weight: 700; line-height: 100%; letter-spacing: -0.56px; } 
+.multi-cart-final__price span { font-size: 18px; font-weight: 500; letter-spacing: -0.36px; } 
+
+.multi-cart .sizeM { width: 100%; margin-top: 20px; } 
+.multi-cart-product__info { display: flex; flex-direction: column; justify-content: center; } 
+.multi-cart-product__regular-price { margin-bottom: 8px; } 
+
+.mob-multi-buy-btn-wrap { display: none; } 
+
+
+@media screen and (max-width: 1200px){
+ .multi-cart { width: 340px; } 
+ .multi-shop-layout { gap: 20px; } 
+ .multi-discount-content .inner,
+ .multi-shop-inner { padding: 50px 16px 0 16px; } 
+ #container .multi-sale-prod-list-wrap .prdList { gap: 24px 12px !important; } 
+ .multi-cart { width: 320px; } 
+ .multi-cart-product { gap: 4px; padding: 8px; } 
+ .multi-shop-category-wrap {
+    position: relative;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+ }
+ .multi-shop-category {
+    padding: 0 16px;
+ }
+ .multi-discount-wrap {
+    margin-top: -35px;
+ }
+ .multi-discount-nav .inner a {
+    padding: 8px 20px;
+    font-size: 14px;
+ }
+ }
+
+@media screen and (max-width: 1080px){
+ .multi-benefit__list .multi-benefit-card { padding: 12px 16px; } 
+ .multi-benefit-card__row {
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+ }
+ .multi-benefit-card__amount {
+    text-align: left;
+ }
+ .multi-timeline__list { gap: 5px; } 
+ .multi-benefit-card__condition span,
+ .multi-benefit-card__value { font-size: 14px; } 
+ .multi-benefit-card__head figure { width: 80px; } 
+ .multi-benefit-card__head h4 { font-size: 18px; } 
+ #container .multi-sale-prod-list-wrap .prdList .icon { padding: 8px 8px 0 8px !important; } 
+ #container .multi-sale-prod-list-wrap .prdList .description { padding: 0 8px 12px 8px !important; } 
+ #container .multi-sale-prod-list-wrap .prdList .description .name a { font-size: 12px; } 
+ #container .multi-sale-prod-list-wrap .prdList .custom-price-box { flex-direction: column; gap: 4px; } 
+ 
+ #container .multi-sale-prod-list-wrap .prdList .custom-price-box .final-price,
+ #container .multi-sale-prod-list-wrap .prdList .custom-price-box .discount-rate { font-size: 18px; } 
+ #container .multi-sale-prod-list-wrap .prdList .custom-price-box .final-price em,
+ #container .multi-sale-prod-list-wrap .prdList .custom-price-box .discount-rate em { font-size: 12px; font-weight: 600; } 
+
+ #container .multi-sale-prod-list-wrap .prdList .description .name { margin-bottom: 4px !important; } 
+ #container .multi-sale-prod-list-wrap .prdList .custom-price-box { margin-bottom: 8px; } 
+}
+
+@media screen and (max-width: 768px){
+ .multi-shop-layout { gap: 0; } 
+ .multi-discount-content .inner { gap: 30px; } 
+ .multi-discount-visual-pc { display: none; }
+ .multi-discount-visual-mo { display: block !important; }
+ .multi-discount-wrap { border-radius: 20px 20px 0 0; }
+ .multi-discount-nav { border-bottom: 1px solid var(--gray-2); } 
+ .multi-benefit__list { flex-direction: column; gap: 10px; } 
+ .multi-benefit-card__head figure { width: 60px; } 
+ .multi-discount-nav .inner a { width: 100%; padding: 12px 12px 10px 12px; font-size: 14px; } 
+ .multi-discount-content .inner { padding: 30px 16px 0 16px; } 
+
+ .multi-benefit-card__row {
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+ }
+ .multi-benefit-card__amount {
+    text-align: right;
+ }
+.multi-section-title-wrap {
+    margin-bottom: 20px;
+}
+.multi-section-title {
+    font-size: 16px;
+}
+.multi-section-desc {
+    font-size: 12px;
+}
+.multi-benefit-card__head h4 {
+    font-size: 16px;
+}
+ 
+.multi-product-option { font-size: 11px; }
+
+ .multi-benefit-card__condition span { font-size: 12px; font-weight: 400; line-height: 150%; letter-spacing: -0.24px; } 
+ .multi-timeline__list { flex-direction: column; gap: 4px; } 
+ .multi-timeline__list .multi-timeline__item { width: 100%; } 
+ .multi-timeline__icon { width: 16px; height: 16px; margin: 0 0 6px 0; } 
+ .multi-timeline__title { margin-bottom: 2px; font-size: 14px; } 
+ .multi-timeline__desc { font-size: 12px; font-weight: 400; } 
+ .multi-timeline__arrow img { transform: rotate(90deg); } 
+ .multi-notice { padding: 10px; } 
+ .multi-notice__title { font-size: 12px; } 
+ .multi-notice__list li { font-size: 10px; font-weight: 400; } 
+ .multi-notice__list li:before { width: 2px; height: 2px; } 
+ .multi-notice { margin-bottom: 30px; } 
+ .multi-faq-link a { width: 100%; text-align: center; padding: 8px; font-size: 14px; font-weight: 500; line-height: 150%; letter-spacing: -0.28px; } 
+
+ .multi-discount-content .inner, .multi-shop-inner { padding: 30px 16px 0 16px; } 
+ .multi-shop-filter__title { margin-bottom: 12px; font-size: 14px; } 
+ body #contents .multi-shop-search input[type="text"] { height: 56px !important; } 
+ .multi-shop-search__button span { width: 36px; } 
+ .multi-shop-search { margin-bottom: 20px; } 
+
+ .multi-shop-category__item { padding: 10px 12px; } 
+ .multi-shop-category__item { font-size: 14px; } 
+ .multi-shop-category { margin-bottom: 20px; } 
+ .multi-shop-products__count { font-size: 12px; font-weight: 500; line-height: 150%; letter-spacing: -0.24px; } 
+ 
+ .multi-cart-products { overflow-y: scroll; max-height: 360px; } 
+ .multi-shop-category {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE, Edge 구버전 */
+ }
+ .multi-shop-category::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+ }
+.m-multi-category-arrow-wrap {
+    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 98%;
+    padding: 5px 20px;
+    background: linear-gradient(-90deg, white 70%, transparent 100%);
+}
+ .multi-shop-category button:last-child {
+    padding-right: 30px;
+ }
+ .multi-cart-inner { border: none; border-radius: 0; } 
+ .multi-cart__wrap { padding: 0 16px; } 
+ .multi-cart .sizeM { width: calc(100% - 32px); min-width: auto !important; margin: 0 16px 16px; } 
+
+ .mob-multi-buy-btn-top { display: flex; justify-content: space-between; align-items: center; padding: 20px 16px 10px 16px; border-top: 1px solid var(--gray-2); box-shadow: 0 -2px 4px 0 rgba(0, 0, 0, 0.04); } 
+ .mob-multi-buy-btn-top:has( .mob-multi-total.is-active) {
+    box-shadow: 0 0;
+    border-top: none;
+}
+ .mob-multi-buy-btn-top > strong { font-size: 12px; font-weight: 700; line-height: 150%; letter-spacing: -0.24px; } 
+ .mob-multi-total, .mob-multi-total i { display: flex; align-items: center; } 
+ .mob-multi-total i { transition: all .3s; } 
+ .mob-multi-total { gap: 10px; } 
+ .mob-multi-buy-btn { padding: 10px 16px 20px 16px; } 
+ .mob-multi-buy-btn button { width: 100%; } 
+ .multi-cart .sizeM { display: none !important; } 
+ .multi-cart__wrap:has( .multi-cart-final) { display: none; } 
+ .multi-cart { overflow-y: scroll; display: none; position: fixed; bottom: 0; left: 0; z-index: 1001; width: 100%; height: 100vh; padding-top: var(--sub-header-height); padding-bottom: 137px; background-color: #fff; } 
+ .multi-cart-area { height: auto; top: unset; bottom: 0; } 
+ .multi-cart-area:has( .mob-multi-total.is-active) { height: 100vh; } 
+ .mob-multi-buy-btn-wrap { display: block; position: fixed; left: 0; bottom: 0; z-index: 9999999; width: 100%; background-color: #fff; } 
+ .mob-multi-total.is-active i { transform: rotate(180deg); } 
+ #container .multi-sale-prod-list-wrap .prdList .add-promo-wrap { display: inline-block; } 
+.multi-shop-category { overflow-x: scroll; width: 100vw; } 
+.multi-shop-category button { word-wrap: normal; white-space: nowrap; word-break: keep-all; min-width: auto; } 
+ }
+@media screen and (max-width: 660px){
+ #container .multi-sale-prod-list-wrap .prdList { grid-template-columns: repeat(2, 1fr); } 
+
+ .multi-benefit-card__value {
+    text-align: right;
+ }
+ }

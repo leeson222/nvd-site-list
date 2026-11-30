@@ -1,0 +1,337 @@
+/**************************************
+
+기획전/이벤트 리스트
+
+**************************************/
+
+.sub-page-title-area h3 { margin-bottom: 40px; text-align: center; } 
+.tab-menu.project-tab-menu { gap: 10px; max-width: 400px; width: 100%; margin: 0 auto 30px auto; padding: 6px; border-radius: 10px; background-color: var(--gray-1); } 
+.tab-menu.project-tab-menu li { width: 100%; } 
+.tab-menu.project-tab-menu button { padding: 8px 0; color: var(--gray-6); } 
+.tab-menu.project-tab-menu button:hover { color: var(--gray-8); }
+.tab-menu.project-tab-menu .active { border-radius: 8px; background-color: #fff; box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.16); } 
+.tab-menu.project-tab-menu .active button { color: var(--black); }
+.sub-page-area.project-list .tab-contents-area.project-tab-contents-area {
+    padding-top: 0;
+}
+.tab-contents.project-tab-contents ul li { overflow: hidden; position: relative; height: 330px; border-radius: 10px; background-position: center center; background-size: cover; } 
+.tab-contents.project-tab-contents ul li a { display: block; height: 100%; } 
+.project-title-wrap { position: absolute; left: 0; bottom: 0; z-index: 10; padding: 20px; } 
+.project-name, .project-desc { color: #fff; } 
+.project-name {
+    overflow: hidden;
+    display: -webkit-box;
+    margin-bottom: 10px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.project-blur-bg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 50%;
+    padding: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(12px);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 71%) 35%, #000 100%);
+    background: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 19%) 35%, #000000b0 100%);
+}
+.project-chip { position: absolute; top: 10px; right: 10px; padding: 6px; border-radius: 4px; font-size: 12px; font-style: normal; font-weight: 600; line-height: 100%; letter-spacing: -0.24px; color: #fff; background-color: var(--black); } 
+.promo-cate { display: inline-block; margin-bottom: 2px; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-style: normal; font-weight: 600; line-height: 150%; letter-spacing: -0.24px; color: #fff; background-color: rgba(0, 0, 0, 0.30); } 
+
+@media screen and (max-width: 768px) {
+    .promo-cate {
+        font-size: 10px;
+    }
+    .project-name {
+        margin-bottom: 2px;
+        font-size: 16px;
+    }
+    .project-desc {
+        font-size: 12px;
+    }
+}
+
+/**************************************
+
+기획전 상세
+
+**************************************/
+.project-intro-area { padding: 80px 0 50px 0; } 
+
+/* 공유하기 팝업 기본 숨김 */
+.share-popup {
+    display: none;
+}
+
+/* 공유하기 팝업 활성화 */
+.share-popup.is-open {
+    display: block;
+}
+
+/* 기획전 타이틀 */
+.theme-title { margin-bottom: 10px; font-size: 40px; font-weight: 800; line-height: 140%; letter-spacing: -0.8px; color: #fff; } 
+.theme-description { margin-bottom: 40px; font-size: 20px; font-weight: 500; line-height: 150%; letter-spacing: -0.4px; color: #fff; } 
+
+/* 기획전 남은 종료 시간 */
+.theme-countdown-wrap { max-width: 462px; width: 100%; margin: 0 auto 40px auto; padding: 20px 16px 30px 16px; border-radius: 10px; background-color: rgba(255, 255, 255, 0.16); } 
+.theme-countdown-title { margin-bottom: 24px; font-size: 18px; font-weight: 600; line-height: 150%; letter-spacing: -0.36px; color: #fff; } 
+.theme-countdown-time-box { display: flex; justify-content: center; gap: 42px; } 
+.theme-countdown-time-box li { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; } 
+.theme-countdown-time-box li strong { font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 48px; font-weight: 700; line-height: 100%; letter-spacing: -0.96px; color: #fff; } 
+.theme-countdown-time-box li .time-txt-tit { font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 16px; font-weight: 400; line-height: 100%; letter-spacing: -0.32px; color: #fff; } 
+.theme-countdown-time-box li:after { content: ""; display: block; position: absolute; right: -24px; top: 17px; width: 6px; height: 19px; background: url(https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/project-countdown-ico.png); } 
+.theme-countdown-time-box li:last-child:after { display: none; } 
+
+/* 기획전 테마 글 */
+.theme-intro-area { margin-bottom: 60px; } 
+.theme-intro-area p { font-size: 18px; font-weight: 500; line-height: 150%; letter-spacing: -0.36px; color: #fff; } 
+
+/* 기획전 쿠폰 슬라이드 */
+.theme-coupon-area { position: relative; margin-bottom: 60px; padding: 0 48px; } 
+.theme-coupon-slide { overflow: hidden; position: relative; } 
+.theme-coupon-slide.is-few-slides .swiper-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+}
+.coupon-top { padding: 16px 20px; border-radius: 4px 4px 16px 16px; background-color: #fff; } 
+.theme-coupon-title { margin-bottom: 8px; word-break: break-all; font-size: 14px; font-weight: 500; line-height: 150%; letter-spacing: -0.28px; } 
+.theme-coupon-value-wrap { display: block; margin-bottom: 10px; } 
+.theme-coupon-value { font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 48px; font-weight: 700; line-height: 100%; letter-spacing: -0.96px; } 
+.theme-coupon-value { font-family: 'Open Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-size: 48px; font-weight: 700; line-height: 100%; letter-spacing: -0.96px; } 
+.theme-coupon-unit { font-size: 28px; font-weight: 700; line-height: 100%; letter-spacing: -0.56px; } 
+.theme-coupon-condition,
+.theme-coupon-day { display: block; font-size: 12px; font-weight: 500; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-4); } 
+.theme-coupon-condition { margin-bottom: 5px; } 
+.coupon-bottom { display: flex; justify-content: center; align-items: center; height: 53px; padding: 20px 0; border-radius: 16px 16px 4px 4px; background-color: #fff; } 
+.coupon-status-off { padding: 3px 4px; border-radius: 2px; font-size: 12px; font-weight: 500; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-5); background-color: var(--gray-2); } 
+.coupon-status-on { height: 21px; } 
+.coupon-status .coupon-status-off, .coupon-status .coupon-status-on { display: none; } 
+.theme-coupon-area .swiper-slide:nth-child(even) .coupon-status-off { display: block; } 
+.theme-coupon-area .swiper-slide:nth-child(odd) .coupon-status-on { display: block; } 
+.project-arrow i { display: flex; } 
+.project-arrow .project-arrow-prev, .project-arrow .project-arrow-next { position: absolute; top: 50%;  z-index: 100; transform: translateY(-50%); padding: 8px; border-radius: 8px; border: 1px solid var(--gray-2); background-color: rgba(255, 255, 255, 0.70); cursor: pointer; } 
+.project-arrow .project-arrow-prev { left: 0; } 
+.project-arrow .project-arrow-next { right: 0; } 
+
+.theme-coupon-slide.is-few-slides .swiper-wrapper {
+    justify-content: center;
+}
+
+/* 쿠폰 슬라이드 개수가 프리뷰 개수보다 낮을 경우 */
+
+.theme-coupon-slide.is-few-slides .swiper-slide {
+    max-width: 264px !important;
+}
+@media screen and (max-width: 768px) {
+    .theme-coupon-slide.is-few-slides .swiper-slide {
+        max-width: 200px !important;
+        min-width: 200px !important;        
+    }
+}
+
+/* 기획전 유의사항 */
+.theme-notice-area { padding: 16px; border-radius: 10px; border: 1px solid var(--gray-2); background-color: rgba(255, 255, 255, 0.70); } 
+.theme-notice-title { margin-bottom: 10px; font-size: 14px; font-weight: 500; line-height: 150%; letter-spacing: -0.28px; } 
+.theme-notice-desc { font-size: 12px; font-weight: 400; line-height: 150%; letter-spacing: -0.24px; color: rgba(33, 33, 33, 0.70); } 
+
+/* 기획전 / 내용 없는 버전 */
+.project-intro-area.project-intro-area-v2.on {
+    display: flex !important;
+}
+
+/* 기획전 상세 상품 탭 영역 */
+.tab-wrap .project-tab-menu-wrap { border-bottom: 1px solid var(--gray-2); } 
+.tab-wrap .project-tab-menu-wrap .tab-menu { justify-content: center; } 
+.tab-wrap .project-tab-menu-wrap .tab-menu li button { padding: 16px 20px; font-size: 16px; font-weight: 500; color: var(--gray-6); } 
+.tab-wrap .project-tab-menu-wrap .tab-menu li button:hover { color: var(--gray-8); }
+.tab-wrap .project-tab-menu-wrap .tab-menu li.active button { padding: 17px 20px 15px 20px; font-weight: 700; color: var(--black); } 
+.tab-wrap .project-tab-menu-wrap .tab-menu li { position: relative; } 
+.tab-wrap .project-tab-menu-wrap .tab-menu li:after { content: ""; display: none; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background-color: var(--black); } 
+.tab-wrap .project-tab-menu-wrap .tab-menu li.active:after { display: block; } 
+
+/* 탭 스티키 */
+.tab-wrap .project-tab-menu-wrap {
+    position: relative;
+    top: auto;
+    width: 100%;
+    z-index: 100;
+}
+.tab-wrap .project-tab-menu-wrap.is-fixed {
+    position: fixed;
+    top: var(--header-height, 0px);
+    left: 0;
+    background-color: #fff;
+}
+/* 탭 컨텐츠 영역 */
+.tab-contents-area { padding-top: 60px; } 
+.project-prod-title-wrap span { display: block; margin-bottom: 60px; text-align: center; font-size: 28px; font-style: normal; font-weight: 700; line-height: 150%; letter-spacing: -0.56px; } 
+#container .project-prod-area .ec-base-product .prdList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 20px; } 
+#container .project-prod-area .ec-base-product .prdList li { overflow: hidden; width: auto !important; margin-bottom: 0; border-radius: 10px; border: 1px solid var(--gray-2); transition: all .3s; } 
+#container .project-prod-area .ec-base-product .prdList li:hover {
+    border-color: var(--gray-3);
+}
+
+/* [FRONT 수정] 상품명이 1줄인 카드와 2줄인 카드의 가격·혜택 줄 높이가 어긋나서
+   항상 2줄 자리를 확보한다. 900px 이하는 products.css가 line-clamp:1로 바꾸므로 제외. */
+@media screen and (min-width: 901px){
+ #container .project-prod-area .ec-base-product .prdList .description .name a span:not(.timedeal-name) { min-height: 3em; } 
+ }
+
+/**************************************
+
+이벤트 상세
+
+**************************************/
+.event-read-wrap { max-width: 800px; width: 100%; margin: 0 auto; } 
+.event-read-wrap .event-title { margin-bottom: 8px; font-size: 24px; font-weight: 700; line-height: 150%; letter-spacing: -0.48px; } 
+.event-read-date { font-size: 12px; font-weight: 500; line-height: 150%; letter-spacing: -0.24px; color: var(--gray-5); } 
+.event-top-wrap { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; } 
+/* [FRONT 수정] 아래 한 줄 주석 처리. height:1000px + 회색 배경이 자리표시 더미라,
+   event_read.js가 채우는 실제 본문 위에 남으면 안 된다 */
+/* .event-contents-wrap { display: flex; justify-content: center; align-items: center; height: 1000px; font-size: 30px; font-weight: 600; line-height: 140%; letter-spacing: -0.6px; color: var(--gray-7); background: #f6f6f6; }  */ 
+.event-read-controll-area { margin-top: 40px; } 
+.event-read-controll-area a { display: flex; align-items: center; gap: 20px; padding: 16px 8px; } 
+.event-read-controll-area a + a { border-top: 1px solid var(--gray-2); } 
+.event-read-nav-head { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; line-height: 150%; letter-spacing: -0.28px; } 
+.event-read-nav-head i { display: flex; } 
+.event-read-next .event-read-nav-head i { transform: rotate(180deg); } 
+.event-nav-title { font-size: 14px; font-weight: 400; line-height: 150%; letter-spacing: -0.28px; } 
+.go-to-list-btn {
+    display: flex;
+    justify-content: end;
+    margin-top: 22px;
+}
+
+/* 반응형 */
+@media screen and (max-width: 1280px){
+ #container .project-prod-area .ec-base-product .prdList { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 16px; } 
+ }
+@media screen and (max-width: 1024px){
+ .project-intro-area { padding: 80px 0 50px 0; background-image: url(https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/project-img-mob2.png) !important; background-size: cover; } 
+ .project-intro-area .inner {
+    padding: 0 24px;
+ }
+ .theme-intro-area {
+    padding: 0 20px;
+ }
+ .theme-title-wrap {
+    padding: 0 20px;
+ }
+ .project-prod-title-wrap span {
+    font-size: 20px;
+ }
+
+ }
+@media screen and (max-width: 900px){
+ .theme-coupon-area { padding: 0; } 
+ #container .project-prod-area .ec-base-product .prdList { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; } 
+ }
+@media screen and (max-width: 800px) {
+    .event-read-wrap {
+        padding: 0 16px;
+    }
+}
+@media screen and (max-width: 768px) {
+ .sub-page-title-area { display: none; } 
+ .sub-page-area { padding: 16px 0 60px 0; } 
+ .tab-wrap .project-tab-menu-wrap .tab-menu { justify-content: start; margin-bottom: 0; } 
+ .tab-contents-area { padding-top: 0; } 
+ .cst-grid2 { grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px 0; } 
+ .tab-contents.project-tab-contents ul li { height: 250px; } 
+
+ .project-intro-area { padding: 40px 0 30px 0; } 
+ .theme-title { margin-bottom: 6px; font-size: 28px; } 
+ .theme-description { margin-bottom: 30px; font-size: 16px; } 
+ .theme-countdown-wrap { padding: 16px 12px 20px 12px; } 
+ .theme-countdown-title { margin-bottom: 12px; font-size: 14px; } 
+ .theme-countdown-time-box li strong { font-size: 32px; } 
+ .theme-countdown-time-box li .time-txt-tit { font-size: 12px; } 
+ .theme-countdown-wrap { margin: 0 auto 20px auto; } 
+ .theme-intro-area p { font-size: 14px; } 
+ .theme-intro-area { margin-bottom: 30px; } 
+ .theme-coupon-area { margin-bottom: 40px; } 
+ .theme-coupon-title { text-align: center; font-size: 12px; } 
+ .theme-coupon-value { font-size: 28px; } 
+ .theme-coupon-value-wrap { text-align: center; } 
+ .theme-coupon-condition { margin-bottom: 3px; text-align: center; font-size: 10px; } 
+ .theme-coupon-condition, .theme-coupon-day { text-align: center; font-size: 10px; } 
+ .theme-coupon-unit { font-size: 16px; } 
+ .theme-notice-area { padding: 14px; } 
+ .theme-notice-title { margin-bottom: 6px; font-size: 12px; } 
+ .theme-notice-desc { font-size: 10px; } 
+
+ .project-arrow {
+    display: none !important;
+ }
+
+ .project-tab-menu-wrap .inner {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+
+    scrollbar-width: none;      /* Firefox */
+    -ms-overflow-style: none
+} 
+.project-tab-menu-wrap .inner::-webkit-scrollbar {
+    display: none;              /* Chrome, Safari */
+}
+ .tab-wrap .project-tab-menu-wrap .tab-menu li {
+    flex: 0 0 auto;
+ }
+ .tab-wrap .project-tab-menu-wrap .tab-menu li button { padding: 10px 12px !important; font-size: 14px; white-space: nowrap; } 
+
+ .project-prod-title-wrap span { margin: 30px 0 20px; } 
+ 
+ #container .project-prod-area .ec-base-product .prdList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ 
+.tab-menu.project-tab-menu {
+    max-width: 100%;
+    min-width: 100%;
+}
+
+ /* 이벤트 상세 */
+ .event-read-wrap {
+    padding: 20px 16px 0 16px;
+ }
+ .event-top-wrap {
+    margin-bottom: 16px;
+ }
+ .event-read-wrap .event-title {
+    font-size: 18px;
+ }
+ .event-read-share {
+    width: 32px;
+    height: 32px;
+ }
+ .event-read-controll-area {
+    margin-top: 20px;
+ }
+ .go-to-list-btn {
+    margin-top: 20px;
+ }
+ .go-to-list-btn button {
+    width: 100%;
+ }
+ .event-nav-title,
+ .event-read-nav-head {
+    font-size: 12px;
+ }
+ .event-read-nav-head i {
+    width: 12px;
+ }
+ }
+
+
+
+@media screen and (max-width: 500px) {
+}
+
+@media screen and (max-width: 400px) {
+    .tab-wrap .project-tab-menu-wrap .tab-menu { min-width: 500px; } 
+}
+
+@media screen and (max-width: 360px) {
+    .tab-wrap .project-tab-menu-wrap .tab-menu { min-width: 400px; } 
+}

@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVADEAL UI 컴포넌트 가이드</title>
+
+<!-- 운영 레이아웃(data/skin15/layout/basic/layout.html)과 같은 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css" type="text/css">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<!--
+  운영 CSS — 파일을 고치지 않고 layout.html 과 같은 순서로 그대로 불러온다.
+  컴포넌트 모양은 전부 이 파일들이 정한다. 아래 <style> 은 가이드 화면 틀(cg-*)만 그린다.
+-->
+<link rel="stylesheet" href="data/skin15/layout/basic/css/common.css">
+<link rel="stylesheet" href="data/skin15/layout/basic/css/layout.css">
+<link rel="stylesheet" href="aisoul/assets/css/cafe24/ec-base/ec-base-ui.css">
+<link rel="stylesheet" href="aisoul/assets/css/cafe24/ec-base/ec-base-button.css">
+<link rel="stylesheet" href="aisoul/assets/css/cafe24/ec-base/ec-base-tab.css">
+<link rel="stylesheet" href="aisoul/assets/css/cafe24/ec-base/ec-base-product.css">
+<link rel="stylesheet" href="aisoul/assets/css/base/reset.css">
+<link rel="stylesheet" href="aisoul/assets/css/base/common.css">
+<link rel="stylesheet" href="aisoul/assets/css/base/variables.css">
+<link rel="stylesheet" href="aisoul/assets/css/base/utility.css">
+<link rel="stylesheet" href="aisoul/assets/css/components/button.css">
+<link rel="stylesheet" href="aisoul/assets/css/components/input.css">
+<link rel="stylesheet" href="aisoul/assets/css/components/tab.css">
+<link rel="stylesheet" href="aisoul/assets/css/components/products.css">
+<link rel="stylesheet" href="aisoul/assets/css/components/project.css">
+<link rel="stylesheet" href="aisoul/assets/css/components/promo.css">
+<link rel="stylesheet" href="aisoul/assets/css/front/common.css">
+
+<style>
+  /* =========================================================
+     가이드 화면 틀 — site-list.html 과 같은 톤.
+     운영 reset.css 가 * 에 폰트를 !important 로 걸어 .cg 로 다시 덮는다.
+     미리보기(.cg-canvas) 안은 .cg 를 쓰지 않아 운영 폰트·스타일 그대로 보인다.
+  ========================================================= */
+  body { margin: 0; background: #f5f6f8; color: #222; word-break: keep-all; overflow-wrap: break-word; }
+  .cg, .cg * { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", sans-serif !important; line-height: 1.5; }
+  .cg { font-size: 13px; color: #222; }
+  .cg a { font-size: inherit; color: inherit; text-decoration: none; }
+  .cg button { font: inherit; cursor: pointer; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 28px; background: #fff; border-bottom: 1px solid #e5e5e5; }
+  .top h1 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
+  .top h1 img { max-width: 110px; height: auto; display: block; padding-right: 12px; border-right: 1px solid #e5e5e5; }
+  .top .sub { margin-top: 6px; font-size: 12px; color: #888; }
+  .top .sub b { color: #444; font-weight: 600; margin-right: 6px; }
+  .doc-meta { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 20px; flex: none; font-size: 12px; }
+  .doc-meta div { display: flex; gap: 8px; white-space: nowrap; }
+  .doc-meta dt { color: #999; }
+  .doc-meta dd { color: #222; font-weight: 600; }
+
+  .sticky-bar { position: sticky; top: 0; z-index: 1000; }
+  .tabs-row { display: flex; align-items: center; background: #fff; border-bottom: 1px solid #e5e5e5; }
+  .tabs { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 28px; }
+  .tabs button { padding: 10px 16px; border: 1px solid #ddd; border-radius: 12px; background: #fff; color: #555; }
+  .tabs button.on { background: #111; border-color: #111; color: #fff; font-weight: 700; }
+  .tabs .ext-link { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 10px 16px; border: 1px solid #3355ff; border-radius: 12px; color: #3355ff; font-weight: 600; white-space: nowrap; }
+  .tabs .ext-link:hover { background: #3355ff; color: #fff; }
+
+  .tools { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 12px 28px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.04); font-size: 12px; color: #888; }
+  .tools .root b { margin-left: 6px; padding: 3px 8px; border-radius: 4px; background: #111; color: #fff; font-weight: 600; }
+  .tools .vp { margin-left: auto; white-space: nowrap; }
+  .tools .vp b { margin-left: 6px; padding: 3px 8px; border-radius: 4px; background: #e8edff; color: #3355ff; font-weight: 700; }
+
+  .cg-wrap { max-width: 1440px; margin: 0 auto; padding: 24px 20px 80px; }
+  .cg-sec { margin-bottom: 40px; }
+  .cg-sec[hidden] { display: none; }
+  .cg-sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 14px; }
+  .cg-sec-head h2 { font-size: 20px; font-weight: 800; color: #111; }
+  .cg-sec-head p { font-size: 12px; color: #888; }
+
+  .cg-block { margin-bottom: 16px; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; }
+  .cg-block-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 20px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid #eee; }
+  .cg-block-head h3 { font-size: 15px; font-weight: 700; color: #111; }
+  .cg-block-head h3 small { margin-left: 6px; font-size: 12px; font-weight: 500; color: #999; }
+  .cg-block-head .desc { margin-top: 2px; font-size: 12px; color: #777; }
+  .cg-src { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cg-src span { padding: 0 6px; border-radius: 4px; background: #f1f3f7; color: #444; font-size: 12px; white-space: nowrap; }
+  .cg-src span.cls { background: #e6f7ee; color: #12805c; }
+  .cg-src span.js { background: #fff4d6; color: #a86700; }
+
+  /* 미리보기 칸 — 안쪽은 운영 CSS 만 적용된다 */
+  .cg-canvas { padding: 24px 20px; }
+  .cg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 20px; }
+  .cg-grid.wide { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .cg-grid.btns { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); align-items: end; }
+  .cg-item { min-width: 0; }
+  .cg-label { margin-top: 10px; font-size: 12px; color: #777; }
+  .cg-label b { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 10px; background: #f1f1f1; color: #555; font-weight: 600; }
+  .cg-label b.st-on { background: #e8edff; color: #3355ff; }
+  .cg-label b.st-off { background: #eee; color: #999; }
+  .cg-label b.st-err { background: #ffe9ec; color: #e5484d; }
+  .cg-label b.st-ok { background: #e6f7ee; color: #12805c; }
+  .cg-label code { font-family: Consolas, monospace !important; font-size: 11px; color: #3355ff; }
+  .cg-note { padding: 10px 20px; border-top: 1px dashed #eee; font-size: 12px; color: #e5484d; }
+  .cg-note p + p { margin-top: 2px; }
+  .cg-row-title { margin: 28px 0 12px; font-size: 13px; font-weight: 700; color: #444; }
+  .cg-row-title:first-child { margin-top: 0; }
+
+  /* 체크박스·라디오 줄 맞춤 — 가이드 배치용 (운영 CSS 는 input 자체만 그린다) */
+  .cg-check { display: inline-flex; align-items: center; gap: 8px; }
+  .cg-check label { font-size: 14px; color: #212121; }
+  .cg-check input:disabled ~ label { color: #ccc; }
+
+  /* 커스텀 셀렉트 '열림' 상태 — 드롭다운이 아래 칸을 덮지 않게 자리를 잡아 둔다 */
+  .cg-item.select-open { padding-bottom: 150px; }
+
+  /* 타임핫딜 탭 — 실제 배경(.promo-timedeal-intro-area) 위에서 본다. 아래 여백만 가이드용으로 줄인다 */
+  .cg-canvas .promo-timedeal-intro-area { padding: 24px 20px; border-radius: 8px; }
+
+  /* 상품 카드 — 운영에서 JS(ec-base layout.js)가 wish/cart/option 아이콘을 숨겨 화면에 보이지 않는다. 같은 결과로 둔다 */
+  #wrap #contents .cg-canvas .ec-base-product .prdList .icon__box > span { display: none; }
+  /* 가로형 목록 간격 — main.css .promo02-prod-area 의 세로 나열(gap 20px)과 같게 둔다 (main.css 는 안 불러온다) */
+  #wrap #container .cg-canvas .ec-base-product .col-prod-area .prdList { display: flex; flex-direction: column; gap: 20px; }
+  .cg-hz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; }
+  .cg-legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 20px; margin-top: 20px; padding: 14px 16px; border-radius: 8px; background: #f8f9fa; list-style: none; font-size: 12px; color: #555; }
+  .cg-legend b { display: inline-block; min-width: 26px; margin-right: 6px; color: #3355ff; font-weight: 700; }
+  .cg-hz .cg-legend { grid-template-columns: minmax(0, 1fr); }
+
+  .top-btn { position: fixed; right: 24px; bottom: 24px; z-index: 1001; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid #e5e5e5; border-radius: 50%; background: #fff; color: #111; box-shadow: 0 4px 12px rgba(0,0,0,.12); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .2s, transform .2s, visibility .2s; }
+  .top-btn.is-show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .top-btn:hover { background: #111; border-color: #111; color: #fff; }
+  .top-btn svg { width: 18px; height: 18px; }
+
+  @media (max-width: 1024px) {
+    .top { padding: 18px 20px; }
+    .tabs { padding: 12px 20px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tabs button, .tabs .ext-link { flex: none; padding: 8px 14px; }
+    .tools { padding: 10px 20px; }
+    .cg-hz { grid-template-columns: minmax(0, 1fr); }
+    .cg-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 768px) {
+    .top { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
+    .top h1 { flex-wrap: wrap; font-size: 16px; }
+    .top h1 img { max-width: 90px; }
+    .doc-meta { grid-template-columns: repeat(2, auto); width: 100%; padding-top: 10px; border-top: 1px dashed #eee; }
+    .tabs { padding: 10px 16px; }
+    .tools { padding: 8px 16px; }
+    .tools .root { display: none; }
+    .tools .vp { margin-left: 0; }
+    .cg-wrap { padding: 16px 12px 60px; }
+    .cg-sec-head h2 { font-size: 18px; }
+    .cg-block-head { padding: 12px 14px; }
+    .cg-canvas { padding: 18px 14px; }
+    .cg-grid, .cg-grid.wide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .cg-grid.btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cg-note { padding: 10px 14px; }
+    .cg-legend { grid-template-columns: minmax(0, 1fr); }
+    .top-btn { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top cg">
+  <div>
+    <h1><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/logo-new03.png" alt="NOVADEAL">UI 컴포넌트 가이드</h1>
+    <p class="sub"><b>운영 UI 확인용 컴포넌트 모음</b>노바딜 운영 소스(aisoul/assets/css)의 마크업과 스타일을 그대로 불러와 인풋 · 버튼 · 탭 · 상품 카드의 유형과 상태를 한 화면에서 확인하는 문서입니다. 정적 샘플 데이터로 그리며 API · 카페24 모듈과 연결되지 않습니다.</p>
+  </div>
+  <dl class="doc-meta">
+    <div><dt>프로젝트</dt><dd>노바딜 독립몰 구축</dd></div>
+    <div><dt>작성일</dt><dd>2026.11.30</dd></div>
+    <div><dt>구축사</dt><dd>AISoul</dd></div>
+    <div><dt>운영 스킨</dt><dd>skin15</dd></div>
+    <div><dt>개발 스킨</dt><dd>skin6</dd></div>
+  </dl>
+</header>
+
+<div class="sticky-bar cg">
+  <div class="tabs-row">
+    <nav class="tabs" id="tabs">
+      <button type="button" class="on" data-sec="">전체</button>
+      <button type="button" data-sec="input">인풋</button>
+      <button type="button" data-sec="button">버튼</button>
+      <button type="button" data-sec="tab">탭 메뉴</button>
+      <button type="button" data-sec="card">상품 카드</button>
+      <a class="ext-link" href="site-list.html">← 산출물 명세서</a>
+    </nav>
+  </div>
+  <div class="tools">
+    <span class="root">스타일 기준<b>aisoul/assets/css</b></span>
+    <span>운영 CSS를 수정 없이 불러와 그립니다. hover · focus 상태는 마우스와 클릭으로 직접 확인해 주세요.</span>
+    <span class="vp">현재 화면 폭<b id="vp">-</b></span>
+  </div>
+</div>
+
+<!-- 운영 CSS 선택자(#wrap · #container · #contents)가 그대로 걸리도록 같은 뼈대를 둔다 -->
+<div id="wrap"><div id="container"><div id="contents">
+<main class="cg-wrap">
+
+  <!-- ===================================================== 인풋 -->
+  <section class="cg-sec" id="sec-input" data-sec="input">
+    <div class="cg-sec-head cg"><h2>인풋</h2><p>Input · Textarea · Select · Checkbox · Radio</p></div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>텍스트 입력<small>Text Input</small></h3><p class="desc">text · password · email · tel · number · search · url 공통. PC 54px / 모바일(768px 이하) 47px</p></div>
+        <div class="cg-src"><span>components/input.css</span><span class="cls">#contents input[type="text"]</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="cg-grid">
+          <div class="cg-item">
+            <input type="text" placeholder="아이디를 입력해 주세요">
+            <p class="cg-label cg"><b>default</b>placeholder 노출</p>
+          </div>
+          <div class="cg-item">
+            <input type="text" value="novadeal_user">
+            <p class="cg-label cg"><b class="st-on">filled</b>값 입력됨 · hover 시 테두리 #999 · focus 시 #212121</p>
+          </div>
+          <div class="cg-item">
+            <input type="text" value="user_id@example.com" disabled>
+            <p class="cg-label cg"><b class="st-off">disabled</b><code>disabled</code></p>
+          </div>
+          <div class="cg-item">
+            <input type="text" value="novadeal">
+            <span class="error" hidden></span>
+            <p class="cg-label cg"><b class="st-err">error</b>뒤에 <code>.error</code> 요소가 있으면 빨간 테두리</p>
+          </div>
+          <div class="cg-item">
+            <input type="text" value="novadeal_new">
+            <span class="txtComplete" hidden></span>
+            <p class="cg-label cg"><b class="st-ok">complete</b>뒤에 <code>.txtComplete</code> 요소가 있으면 파란 테두리</p>
+          </div>
+          <div class="cg-item">
+            <div class="password-input-wrap">
+              <input type="password" value="password1234" id="cgPw">
+              <button type="button" class="password-input-toggle" id="cgPwToggle" aria-label="비밀번호 표시" aria-pressed="false"><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/eye-close.svg" alt="" aria-hidden="true"></button>
+            </div>
+            <p class="cg-label cg"><b>password</b>눈 아이콘으로 표시/숨김 (password_toggle.js 구조)</p>
+          </div>
+        </div>
+      </div>
+      <div class="cg-note cg"><p>※ error · complete 는 input.css 가 테두리 색만 정합니다. 안내 문구 전용 스타일은 운영 CSS에 없어(<code>.error</code> 는 front/common.css 에서 목록 빈 상태 표시로 쓰임) 문구는 그리지 않았습니다.</p></div>
+    </div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>여러 줄 입력<small>Textarea</small></h3><p class="desc">최소 높이 120px, 세로 크기 조절</p></div>
+        <div class="cg-src"><span>components/input.css</span><span class="cls">body textarea</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="cg-grid wide">
+          <div class="cg-item">
+            <textarea placeholder="문의 내용을 입력해 주세요"></textarea>
+            <p class="cg-label cg"><b>default</b></p>
+          </div>
+          <div class="cg-item">
+            <textarea disabled>답변이 완료된 문의는 수정할 수 없습니다.</textarea>
+            <p class="cg-label cg"><b class="st-off">disabled</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>선택 상자<small>Select</small></h3><p class="desc">select 를 숨기고 그 자리에 그리는 커스텀 셀렉트(장바구니 옵션 변경 레이어)</p></div>
+        <div class="cg-src"><span>components/input.css</span><span class="cls">.custom-select</span><span class="js">components/basket.js</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="cg-grid">
+          <div class="cg-item">
+            <ul class="custom-select">
+              <li class="custom-select-current">
+                <div class="custom-select-default"><span class="custom-select-text">색상 : 라벤더</span><i><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/select-ico.svg" alt=""></i></div>
+                <ul class="custom-select-options">
+                  <li class="custom-select-option selected">색상 : 라벤더</li>
+                  <li class="custom-select-option">색상 : 크림</li>
+                  <li class="custom-select-option">색상 : 팬텀블랙</li>
+                </ul>
+              </li>
+            </ul>
+            <p class="cg-label cg"><b>closed</b>클릭하면 열림</p>
+          </div>
+          <div class="cg-item select-open">
+            <ul class="custom-select is-open">
+              <li class="custom-select-current">
+                <div class="custom-select-default"><span class="custom-select-text">색상 : 라벤더</span><i><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/select-ico.svg" alt=""></i></div>
+                <ul class="custom-select-options" style="display: block;">
+                  <li class="custom-select-option selected">색상 : 라벤더</li>
+                  <li class="custom-select-option">색상 : 크림</li>
+                  <li class="custom-select-option">색상 : 팬텀블랙</li>
+                </ul>
+              </li>
+            </ul>
+            <p class="cg-label cg" style="position:relative; top:150px;"><b class="st-on">open</b><code>.is-open</code> · 선택 항목 <code>.selected</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>체크박스 · 라디오<small>Checkbox · Radio</small></h3><p class="desc">24×24, 선택 시 메인 컬러(#FB5800)</p></div>
+        <div class="cg-src"><span>components/input.css</span><span class="cls">#contents input[type="checkbox"]</span><span class="cls">#contents input[type="radio"]</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="cg-row-title cg">Checkbox</div>
+        <div class="cg-grid btns">
+          <div class="cg-item"><span class="cg-check"><input type="checkbox" id="cb1"><label for="cb1" class="cg">전체 동의</label></span><p class="cg-label cg"><b>default</b></p></div>
+          <div class="cg-item"><span class="cg-check"><input type="checkbox" id="cb2" checked><label for="cb2" class="cg">전체 동의</label></span><p class="cg-label cg"><b class="st-on">checked</b></p></div>
+          <div class="cg-item"><span class="cg-check"><input type="checkbox" id="cb3" disabled><label for="cb3" class="cg">전체 동의</label></span><p class="cg-label cg"><b class="st-off">disabled</b></p></div>
+          <div class="cg-item"><span class="cg-check"><input type="checkbox" id="cb4" checked disabled><label for="cb4" class="cg">전체 동의</label></span><p class="cg-label cg"><b class="st-off">checked + disabled</b></p></div>
+        </div>
+        <div class="cg-row-title cg">Radio</div>
+        <div class="cg-grid btns">
+          <div class="cg-item"><span class="cg-check"><input type="radio" name="cgr" id="rd1"><label for="rd1" class="cg">일반 배송</label></span><p class="cg-label cg"><b>default</b></p></div>
+          <div class="cg-item"><span class="cg-check"><input type="radio" name="cgr" id="rd2" checked><label for="rd2" class="cg">빠른 배송</label></span><p class="cg-label cg"><b class="st-on">checked</b></p></div>
+          <div class="cg-item"><span class="cg-check"><input type="radio" name="cgr2" id="rd3" disabled><label for="rd3" class="cg">새벽 배송</label></span><p class="cg-label cg"><b class="st-off">disabled</b></p></div>
+          <div class="cg-item"><span class="cg-check"><input type="radio" name="cgr3" id="rd4" checked disabled><label for="rd4" class="cg">택배 배송</label></span><p class="cg-label cg"><b class="st-off">checked + disabled</b></p></div>
+        </div>
+      </div>
+      <div class="cg-note cg"><p>※ 운영 CSS에는 체크 안 된 disabled 전용 스타일이 없어 default와 같은 모양이고, 커서만 기본값입니다. 라벨 배치는 화면마다 다르므로 여기서는 가이드용으로 나란히 두었습니다.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 버튼 -->
+  <section class="cg-sec" id="sec-button" data-sec="button">
+    <div class="cg-sec-head cg"><h2>버튼</h2><p>btnNormal · btnSubmit · btn-small</p></div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>기본 버튼<small>Button</small></h3><p class="desc">유형(Normal / Submit) × 크기(S · M · L). <code>btnNormalFix</code> · <code>btnSubmitFix</code> 는 같은 모양입니다.</p></div>
+        <div class="cg-src"><span>components/button.css</span><span class="cls">.btnNormal</span><span class="cls">.btnSubmit</span><span class="cls">.sizeS · .sizeM · .sizeL</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="cg-row-title cg">btnSubmit — 주요 동작 (메인 컬러, hover #E04300)</div>
+        <div class="cg-grid btns">
+          <div class="cg-item"><button type="button" class="btnSubmit sizeL">주문하기</button><p class="cg-label cg"><b>sizeL</b>18px</p></div>
+          <div class="cg-item"><button type="button" class="btnSubmit sizeM">구매하기</button><p class="cg-label cg"><b>sizeM</b>16px</p></div>
+          <div class="cg-item"><button type="button" class="btnSubmit sizeS">확인</button><p class="cg-label cg"><b>sizeS</b>14px</p></div>
+          <div class="cg-item"><button type="button" class="btnSubmit sizeM" disabled>구매하기</button><p class="cg-label cg"><b class="st-off">disabled</b></p></div>
+        </div>
+        <div class="cg-row-title cg">btnNormal — 보조 동작 (흰 바탕, hover #F2F2F2)</div>
+        <div class="cg-grid btns">
+          <div class="cg-item"><button type="button" class="btnNormal sizeL">장바구니</button><p class="cg-label cg"><b>sizeL</b></p></div>
+          <div class="cg-item"><button type="button" class="btnNormal sizeM">취소</button><p class="cg-label cg"><b>sizeM</b></p></div>
+          <div class="cg-item"><button type="button" class="btnNormal sizeS">변경</button><p class="cg-label cg"><b>sizeS</b></p></div>
+          <div class="cg-item"><button type="button" class="btnNormal sizeM" disabled>취소</button><p class="cg-label cg"><b class="st-off">disabled</b></p></div>
+        </div>
+        <div class="cg-row-title cg">a 태그</div>
+        <div class="cg-grid btns">
+          <div class="cg-item"><a href="#none" class="btnSubmit sizeM" onclick="return false">회원가입</a><p class="cg-label cg"><b>a.btnSubmit</b></p></div>
+          <div class="cg-item"><a href="#none" class="btnNormal sizeM" onclick="return false">로그인</a><p class="cg-label cg"><b>a.btnNormal</b></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>작은 버튼 · 버튼 묶음<small>btn-small · btn-col-wrap</small></h3><p class="desc">표 · 목록 안의 보조 버튼과, 오른쪽 정렬 버튼 묶음</p></div>
+        <div class="cg-src"><span>components/button.css</span><span class="cls">.btn-small</span><span class="cls">.btn-col-wrap</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="cg-grid btns">
+          <div class="cg-item"><button type="button" class="btn-small">수정</button><p class="cg-label cg"><b>btn-small</b>80px · hover #F2F2F2</p></div>
+        </div>
+        <div class="btn-col-wrap">
+          <button type="button" class="btnNormal sizeM">취소</button>
+          <button type="button" class="btnSubmit sizeM">저장</button>
+        </div>
+        <p class="cg-label cg"><b>btn-col-wrap</b>오른쪽 정렬 · 간격 10px</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 탭 -->
+  <section class="cg-sec" id="sec-tab" data-sec="tab">
+    <div class="cg-sec-head cg"><h2>탭 메뉴</h2><p>.tab-wrap &gt; .tab-menu &gt; li.active · 탭을 눌러 active 전환을 확인할 수 있습니다</p></div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>세그먼트형<small>프로모션 리스트</small></h3><p class="desc">회색 바탕 안에서 선택 탭만 흰 칸으로 떠 있는 형태. 최대 폭 400px</p></div>
+        <div class="cg-src"><span>pages/promotion/project_list.html</span><span>components/project.css</span><span class="cls">.tab-menu.project-tab-menu</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="tab-wrap project-tab-area">
+          <ul class="tab-menu project-tab-menu" data-cg-tab>
+            <li class="active"><button class="body-s-m">전체</button></li>
+            <li><button class="body-s-m">기획전</button></li>
+            <li><button class="body-s-m">이벤트</button></li>
+          </ul>
+        </div>
+        <p class="cg-label cg"><b class="st-on">active</b>흰 바탕 · 그림자 · #212121 <b>default</b>#808080 · hover #4D4D4D</p>
+      </div>
+    </div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>라인형<small>기획전 상세 카테고리</small></h3><p class="desc">선택 탭 아래 2px 검정 라인. 768px 이하에서 왼쪽 정렬 · 가로 스크롤</p></div>
+        <div class="cg-src"><span>pages/promotion/project_detail_body.html</span><span>components/project.css</span><span class="cls">.project-tab-menu-wrap .tab-menu</span><span class="js">front/promotion_detail.js</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="tab-wrap project-tab-wrap">
+          <div class="project-tab-menu-wrap">
+            <div class="inner">
+              <ul class="tab-menu" data-cg-tab>
+                <li class="active"><button class="project-prod-name" type="button">TV/영상가전</button></li>
+                <li><button class="project-prod-name" type="button">주방가전</button></li>
+                <li><button class="project-prod-name" type="button">생활가전</button></li>
+                <li><button class="project-prod-name" type="button">계절가전</button></li>
+                <li><button class="project-prod-name" type="button">컴퓨터/디지털</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="cg-label cg"><b class="st-on">active</b>700 · #212121 · 하단 라인 <b>default</b>500 · #808080 · hover #4D4D4D</p>
+      </div>
+    </div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>아이콘형<small>타임핫딜 카테고리</small></h3><p class="desc">타임핫딜 배경 위 반투명 칸 + 아이콘. 선택 · hover 시 흰 바탕. 1080px 이하 가로 스크롤</p></div>
+        <div class="cg-src"><span>pages/promotion/promo_timedeal.html</span><span>components/promo.css</span><span class="cls">.promo-timedeal-tab.tab-wrap</span><span class="js">front/promo_timedeal_list.js</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="promo-timedeal-intro-area">
+          <div class="promo-timedeal-tab tab-wrap">
+            <ul class="tab-menu" data-cg-tab>
+              <li class="active"><i><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/timedeal-tab-ico1.png" alt=""></i><span>전체</span></li>
+              <li><i><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/timedeal-tab-ico2.png" alt=""></i><span>TV/영상가전</span></li>
+              <li><i><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/timedeal-tab-ico3.png" alt=""></i><span>주방가전</span></li>
+              <li><i><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/timedeal-tab-ico4.png" alt=""></i><span>생활가전</span></li>
+              <li><i><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/timedeal-tab-ico5.png" alt=""></i><span>계절가전</span></li>
+              <li><i><img src="https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/timedeal-tab-ico6.png" alt=""></i><span>컴퓨터/디지털</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="cg-label cg"><b class="st-on">active</b>흰 바탕 · #212121 <b>default</b>흰색 20% · 흐림 효과</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 상품 카드 -->
+  <section class="cg-sec" id="sec-card" data-sec="card">
+    <div class="cg-sec-head cg"><h2>상품 카드</h2><p>.ec-base-product &gt; ul.prdList &gt; li &gt; a.prdList__item · 정적 샘플 데이터 (슬라이드 · API 연결 없음)</p></div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>세로형<small>기본형 · 격자 나열</small></h3><p class="desc">메인 MD PICK · 상품 목록 · 기획전 등에서 쓰는 카드. 상품 목록(<code>xans-product-listnormal</code>) 격자 기준으로 PC 4열 → 1280px 이하 3열 → 768px 이하 2열</p></div>
+        <div class="cg-src"><span>components/products.css</span><span>front/common.css</span><span class="cls">.ec-base-product .prdList.grid4</span><span class="js">front/core.js FRONT.card</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="xans-element- xans-product xans-product-listnormal ec-base-product">
+          <ul class="prdList grid4" id="cgVertical"></ul>
+        </div>
+      </div>
+      <div class="cg-note cg">
+        <p>※ 할인 전 금액(<code>.custom-list-price</code>)은 front/common.css 17절에서 기본으로 숨겨져 있어 운영 화면처럼 보이지 않습니다. 다품목 할인관만 <code>.is-shown</code> 이 붙어 노출됩니다(취소선 노출 카드 참고).</p>
+        <p>※ 상품명은 2줄 말줄임입니다(products.css 413행). 가로형은 768px 이하에서 1줄로 줄어듭니다. 타임딜 카드는 <code>li.time-deal</code> 일 때만 남은 시간 · 남은 수량이 보입니다.</p>
+      </div>
+    </div>
+
+    <div class="cg-block">
+      <div class="cg-block-head cg">
+        <div><h3>가로형<small>세로 나열형</small></h3><p class="desc">썸네일 왼쪽 + 정보 오른쪽. 메인 기획전 · 타임딜 · 서브메인 등 <code>.col-prod-area</code> 안의 카드. 썸네일 PC 180px / 768px 이하 100px</p></div>
+        <div class="cg-src"><span>components/products.css</span><span class="cls">.ec-base-product .col-prod-area</span><span class="cls">.col-prod-info</span><span class="js">front/main_promotions.js</span></div>
+      </div>
+      <div class="cg-canvas">
+        <div class="cg-hz">
+          <div class="ec-base-product"><div class="col-prod-area"><ul class="prdList grid4" id="cgHorizontalA"></ul></div></div>
+          <div class="ec-base-product"><div class="col-prod-area"><ul class="prdList grid4" id="cgHorizontalB"></ul></div></div>
+        </div>
+      </div>
+      <div class="cg-note cg"><p>※ 카드끼리의 세로 간격(20px)은 화면마다 페이지 CSS(main.css 등)가 주는 값이라, 가이드에서는 메인 기획전(promo02) 기준으로 맞췄습니다.</p></div>
+    </div>
+  </section>
+
+</main>
+</div></div></div>
+
+<button type="button" class="top-btn cg" id="topBtn" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+/* =========================================================
+   상품 카드 — 정적 샘플 데이터.
+   마크업은 전달받은 MD PICK 카드(main_mdpick.js 결과)와 core.js FRONT.card 조각을 그대로 따르고,
+   Swiper 클래스 · 인라인 스타일 · 프로그레스바 · 초기화 코드는 뺐다.
+========================================================= */
+var IMG = {
+  dim: 'https://ecimg.cafe24img.com/pg3473b32643926029/novadealdev/web/product/medium/20261021/a092da8dd24457b72f3b3bb2270f2b7a.jpg',
+  phone: 'https://ecimg.cafe24img.com/pg3473b32643926029/novadealdev/web/product/medium/20261021/c3895de2f8e9199576fd2e3716403014.jpg',
+  styler: 'https://ecimg.cafe24img.com/pg3473b32643926029/novadealdev/web/product/medium/20261021/a6e7907ed83877ae46b0d5fe17d1dc37.jpg'
+};
+var ICON = 'https://ecimg.cafe24img.com/pg3473b32643926029/novadealdev/web/upload/';
+var ICONS4 = [
+  [ICON + 'custom_417924018935600.png', 'custom_4'],
+  [ICON + 'custom_517924018938645.png', 'custom_5'],
+  [ICON + 'custom_617924018935058.png', 'custom_6'],
+  [ICON + 'custom_717924018937109.png', 'custom_7']
+];
+var ICON_BASE = 'https://ecimg.cafe24img.com/pg2766b24144276030/etlandmall/';
+
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+// core.js FRONT.card 조각과 같은 마크업
+function iconsHtml(icons) {
+  return '<div class="icon">' + (icons || []).map(function (ic) {
+    return '<img src="' + ic[0] + '" class="icon_img" alt="' + ic[1] + '">';
+  }).join('') + '</div>';
+}
+function nameHtml(p) {
+  return '<div class="name"><div><span>' + (p.hotdeal ? '<span class="timedeal-name">타임핫딜</span>' : '') + esc(p.name) + '</span></div></div>';
+}
+function priceHtml(p) {
+  return (p.list ? '<div class="custom-list-price' + (p.listShown ? ' is-shown' : '') + '"><del>' + fmt(p.list) + '<em>원</em></del></div>' : '') +
+    '<div class="custom-price-box">' +
+      (p.rate ? '<span class="discount-rate">' + p.rate + '<em>%</em></span>' : '') +
+      '<span class="final-price">' + fmt(p.price) + '<em>원</em></span>' +
+    '</div>';
+}
+function chipsHtml(p) {
+  if (p.legacyChip) {
+    return '<div class="add-promo-wrap"><div class="card-promo-wrap"><figure><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M8.80769 2H1.19231C0.809957 2 0.5 2.28277 0.5 2.63158V7.36842C0.5 7.71723 0.809957 8 1.19231 8H8.80769C9.19004 8 9.5 7.71723 9.5 7.36842V2.63158C9.5 2.28277 9.19004 2 8.80769 2Z" fill="#FD3153"/><path d="M0.5 4.19922L9.5 4.19922" stroke="#FFC2C8" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 6.80078H8.38462" stroke="#FFC2C8" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><p>카드혜택</p></div></div>';
+  }
+  if (!p.chips || !p.chips.length) return '';
+  return '<div class="card-chips">' + p.chips.map(function (c) {
+    return '<span class="card-chip' + (c === '청구할인' ? ' card-chip--strong' : '') + '">' + c + '</span>';
+  }).join('') + '</div>';
+}
+function timerHtml(p) {
+  if (!p.timer) return '';
+  return '<div class="thumb-timer-wrap"><div class="thumb-timer' + (p.urgent ? ' thumb-timer-urgent' : '') + '">' +
+    (p.urgent ? '<span class="thumb-timer-label thumb-timer-label-urgent script-m-sb">마감 임박</span>' : '') +
+    '<span class="thumb-timer-label thumb-timer-label-defalut body-s-sb white">남은시간</span>' +
+    '<span class="thumb-timer-time body-s-sb white">' + p.timer + '</span></div></div>';
+}
+function pickHtml(p) {
+  return p.pick ? '<div class="prod-pick-icon"><span>PICK</span><figure><img src="' + ICON_BASE + 'prod-pick-icon.png" alt=""></figure></div>' : '';
+}
+function remainHtml(p) {
+  return p.remain == null ? '' : '<div class="prod-num-custom"><div class="prod-num__title">남은 수량</div><div class="prod-num__value">' + fmt(p.remain) + '개</div></div>';
+}
+function thumbHtml(p) {
+  return '<div class="thumbnail">' +
+      '<div><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
+      '<div class="badge"><span></span></div>' +
+      '<div class="icon__box"><span class="wish">WISH</span><span class="cart">ADD</span><span class="option">OPTION</span></div>' +
+      pickHtml(p) + timerHtml(p) +
+    '</div>';
+}
+function descHtml(p) {
+  return '<div class="description">' + nameHtml(p) + priceHtml(p) + chipsHtml(p) + remainHtml(p) + '</div>';
+}
+function liOpen(p) {
+  var cls = [p.pick ? 'pick' : '', p.timer ? 'time-deal' : ''].filter(Boolean).join(' ');
+  return '<li' + (cls ? ' class="' + cls + '"' : '') + '><a href="#none" class="prdList__item' + (p.urgent ? ' time-urgent' : '') + '" onclick="return false">';
+}
+// 세로형 — 전달받은 MD PICK 카드 구조. 타임딜 카드는 promo_timedeal_list.js 처럼 .col-prod-info 로 감싼다
+function verticalCard(p) {
+  var info = iconsHtml(p.icons) + descHtml(p);
+  return liOpen(p) + thumbHtml(p) + (p.timer ? '<div class="col-prod-info">' + info + '</div>' : info) + '</a></li>';
+}
+// 가로형 — main_promotions.js productHtml 구조
+function horizontalCard(p) {
+  return liOpen(p) + thumbHtml(p) + '<div class="col-prod-info">' + iconsHtml(p.icons) + descHtml(p) + '</div></a></li>';
+}
+
+var VERTICAL = [
+  { cap: '할인 상품 — 할인율 + 판매가', img: IMG.dim, name: 'DIM-0151MWHG', list: 389000, rate: 99, price: 3890 },
+  { cap: '정가 상품 — 할인 없음', img: IMG.phone, name: '자급제 삼성 갤럭시 S23+ 256G 라벤더 SM-S916NLIAKOO', price: 1320000 },
+  { cap: '긴 상품명 — 2줄 말줄임', img: IMG.styler, name: '의류관리기 5+1벌 스타일러 오브제컬렉션 블랙틴트미러 SC5GMR61 (설치비 무료 · 전국 배송 · 공식 판매처 정품)', price: 2140000 },
+  { cap: '아이콘 뱃지 + 카드 혜택 칩 1개', img: IMG.dim, name: 'DIM-0151MWHG', list: 389000, rate: 99, price: 3890, icons: ICONS4, chips: ['캐시백'] },
+  { cap: '카드 혜택 칩 — 청구할인(강조)', img: IMG.phone, name: '자급제 삼성 갤럭시 S23+ 256G 라벤더 SM-S916NLIAKOO', list: 1320000, rate: 99, price: 13200, chips: ['청구할인', '무이자'] },
+  { cap: '카드 혜택 칩 5개 — 두 줄로 내려감', img: IMG.styler, name: '의류관리기 5+1벌 스타일러 오브제컬렉션 블랙틴트미러 SC5GMR61', list: 2140000, rate: 99, price: 21400, icons: ICONS4.slice(0, 2), chips: ['청구할인', '캐시백', '무이자', '유이자', '장기할부'] },
+  { cap: '카드혜택 칩(구형) — 분야별 필드가 없는 API', img: IMG.dim, name: 'DIM-0151MWHG', price: 389000, legacyChip: true },
+  { cap: '타임핫딜 상품명 라벨 — 타임딜 영역 밖', img: IMG.phone, name: '자급제 삼성 갤럭시 S23+ 256G 라벤더 SM-S916NLIAKOO', list: 1320000, rate: 99, price: 13200, hotdeal: true },
+  { cap: '취소선 노출 — 다품목 할인관(.is-shown)', img: IMG.styler, name: '의류관리기 5+1벌 스타일러 오브제컬렉션 블랙틴트미러 SC5GMR61', list: 2140000, listShown: true, rate: 99, price: 21400 },
+  { cap: '타임딜 — 남은 시간 · 남은 수량', img: IMG.dim, name: 'DIM-0151MWHG', list: 389000, rate: 99, price: 3890, hotdeal: true, timer: '1일 12:37:45', remain: 25 },
+  { cap: '타임딜 — 마감 임박(6시간 이하)', img: IMG.phone, name: '자급제 삼성 갤럭시 S23+ 256G 라벤더 SM-S916NLIAKOO', list: 1320000, rate: 99, price: 13200, hotdeal: true, timer: '02:14:09', urgent: true, remain: 3, chips: ['청구할인'] },
+  { cap: '타임딜 PICK — 주황 테두리 + PICK 뱃지', img: IMG.styler, name: '의류관리기 5+1벌 스타일러 오브제컬렉션 블랙틴트미러 SC5GMR61', list: 2140000, rate: 99, price: 21400, hotdeal: true, timer: '08:05:12', pick: true, remain: 10 }
+];
+var HORIZONTAL_A = [
+  { cap: '할인 상품', img: IMG.dim, name: 'DIM-0151MWHG', list: 389000, rate: 99, price: 3890 },
+  { cap: '정가 상품', img: IMG.phone, name: '자급제 삼성 갤럭시 S23+ 256G 라벤더 SM-S916NLIAKOO', price: 1320000 },
+  { cap: '긴 상품명(PC 2줄 · 모바일 1줄) + 아이콘 뱃지 + 카드 혜택 칩 5개', img: IMG.styler, name: '의류관리기 5+1벌 스타일러 오브제컬렉션 블랙틴트미러 SC5GMR61 (설치비 무료 · 전국 배송 · 공식 판매처 정품)', list: 2140000, rate: 99, price: 21400, icons: ICONS4, chips: ['청구할인', '캐시백', '무이자', '유이자', '장기할부'] }
+];
+var HORIZONTAL_B = [
+  { cap: '타임딜 — 남은 시간', img: IMG.dim, name: 'DIM-0151MWHG', list: 389000, rate: 99, price: 3890, hotdeal: true, timer: '1일 12:37:45', chips: ['캐시백'] },
+  { cap: '타임딜 — 마감 임박', img: IMG.phone, name: '자급제 삼성 갤럭시 S23+ 256G 라벤더 SM-S916NLIAKOO', list: 1320000, rate: 99, price: 13200, hotdeal: true, timer: '02:14:09', urgent: true },
+  { cap: '타임딜 PICK', img: IMG.styler, name: '의류관리기 5+1벌 스타일러 오브제컬렉션 블랙틴트미러 SC5GMR61', list: 2140000, rate: 99, price: 21400, hotdeal: true, timer: '08:05:12', pick: true }
+];
+
+// 카드 설명은 카드 안에 넣으면 운영 모양이 바뀌어, 목록 아래 번호 범례로 따로 둔다
+// 세로형은 칸(.cg-canvas) 아래, 가로형은 각 목록(.ec-base-product) 아래에 붙인다
+function legend(id, list, start) {
+  var el = document.createElement('ol');
+  el.className = 'cg-legend cg';
+  el.innerHTML = list.map(function (p, i) { return '<li><b>' + String((start || 0) + i + 1).padStart(2, '0') + '</b>' + p.cap + '</li>'; }).join('');
+  var ul = document.getElementById(id);
+  (ul.closest('.cg-hz') ? ul.closest('.ec-base-product') : ul.closest('.cg-canvas')).appendChild(el);
+}
+document.getElementById('cgVertical').innerHTML = VERTICAL.map(verticalCard).join('');
+document.getElementById('cgHorizontalA').innerHTML = HORIZONTAL_A.map(horizontalCard).join('');
+document.getElementById('cgHorizontalB').innerHTML = HORIZONTAL_B.map(horizontalCard).join('');
+legend('cgVertical', VERTICAL);
+legend('cgHorizontalA', HORIZONTAL_A);
+legend('cgHorizontalB', HORIZONTAL_B, HORIZONTAL_A.length);
+
+/* ---------------------------------------------------------
+   가이드 동작 — 운영 JS 를 불러오지 않고 모양 확인에 필요한 만큼만 흉내 낸다
+--------------------------------------------------------- */
+// 탭 active 전환
+[].forEach.call(document.querySelectorAll('[data-cg-tab]'), function (ul) {
+  ul.addEventListener('click', function (e) {
+    var li = e.target.closest('li');
+    if (!li || !ul.contains(li)) return;
+    [].forEach.call(ul.children, function (x) { x.classList.toggle('active', x === li); });
+  });
+});
+
+// 커스텀 셀렉트 열기/닫기 · 선택 (basket.js 와 같은 클래스)
+[].forEach.call(document.querySelectorAll('.custom-select'), function (sel) {
+  var opts = sel.querySelector('.custom-select-options');
+  sel.querySelector('.custom-select-default').addEventListener('click', function () {
+    var open = !sel.classList.contains('is-open');
+    sel.classList.toggle('is-open', open);
+    opts.style.display = open ? 'block' : 'none';
+  });
+  opts.addEventListener('click', function (e) {
+    var li = e.target.closest('.custom-select-option');
+    if (!li) return;
+    [].forEach.call(opts.children, function (x) { x.classList.toggle('selected', x === li); });
+    sel.querySelector('.custom-select-text').textContent = li.textContent;
+  });
+});
+
+// 비밀번호 표시/숨김 (password_toggle.js 와 같은 아이콘)
+(function () {
+  var pw = document.getElementById('cgPw'), btn = document.getElementById('cgPwToggle'), img = btn.querySelector('img');
+  btn.addEventListener('click', function () {
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    img.src = ICON_BASE + (show ? 'eye-open.svg' : 'eye-close.svg');
+    btn.setAttribute('aria-pressed', show);
+    btn.setAttribute('aria-label', show ? '비밀번호 숨김' : '비밀번호 표시');
+  });
+})();
+
+// 섹션 탭 — 산출물 명세서 탭처럼 고른 분류만 보인다
+var secTabs = document.getElementById('tabs');
+secTabs.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b) return;
+  [].forEach.call(secTabs.querySelectorAll('button'), function (x) { x.className = x === b ? 'on' : ''; });
+  var key = b.dataset.sec;
+  [].forEach.call(document.querySelectorAll('.cg-sec'), function (s) { s.hidden = !!key && s.dataset.sec !== key; });
+  window.scrollTo({ top: 0 });
+});
+
+// 현재 화면 폭 — 운영 CSS 분기점(1024 · 768) 기준으로 표시
+var vp = document.getElementById('vp');
+function updateVp() {
+  var w = window.innerWidth;
+  vp.textContent = w + 'px · ' + (w > 1024 ? 'PC' : w > 768 ? '태블릿' : '모바일');
+}
+window.addEventListener('resize', updateVp);
+updateVp();
+
+// 탑 버튼
+var topBtn = document.getElementById('topBtn');
+function updateTopBtn() { topBtn.classList.toggle('is-show', window.scrollY > window.innerHeight * 0.5); }
+window.addEventListener('scroll', updateTopBtn, { passive: true });
+topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+updateTopBtn();
+</script>
+</body>
+</html>

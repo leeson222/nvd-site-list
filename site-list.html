@@ -29,6 +29,9 @@
   .tabs button.on { background: #111; border-color: #111; color: #fff; font-weight: 700; }
   .tabs .ext-link { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 10px 16px; border: 1px solid #3355ff; border-radius: 12px; color: #3355ff; font-weight: 600; white-space: nowrap; }
   .tabs .ext-link:hover { background: #3355ff; color: #fff; }
+  .tabs .guide-link { border-color: #111; color: #111; }
+  .tabs .guide-link:hover { background: #111; color: #fff; }
+  .tabs .guide-link + .ext-link { margin-left: 0; }
 
   .tools { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 12px 28px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.04); }
   .server { display: flex; padding: 3px; background: #f1f2f4; border-radius: 8px; }
@@ -652,7 +655,12 @@ groups.forEach(function (g) {
   };
   tabs.appendChild(b);
 });
-// 탭 영역 오른쪽 끝 — 카페24 모듈/변수 리스트 바로가기
+// 탭 영역 오른쪽 끝 — UI 컴포넌트 가이드 · 카페24 모듈/변수 리스트 바로가기
+var guide = document.createElement('a');
+guide.className = 'ext-link guide-link';
+guide.href = 'component-guide.html';
+guide.textContent = 'UI 컴포넌트 가이드 →';
+tabs.appendChild(guide);
 var ext = document.createElement('a');
 ext.className = 'ext-link';
 ext.href = 'https://sdsupport.cafe24.com/product/list.html?cate_no=61';
