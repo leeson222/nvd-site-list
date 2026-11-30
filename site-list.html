@@ -44,17 +44,20 @@
   .tools .count { color: #888; }
   .tools .count b { color: #3355ff; font-size: 16px; margin: 0 4px; }
 
-  .wrap { padding: 20px; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e5e5; }
+  .wrap { padding: 20px; overflow-x: auto; }
+  table { width: 100%; min-width: 1880px; table-layout: fixed; border-collapse: collapse; background: #fff; border: 1px solid #e5e5e5; }
   th { background: #f8f9fa; font-weight: 600; color: #444; padding: 10px 8px; border: 1px solid #e5e5e5; }
   td { padding: 9px 10px; border-bottom: 1px solid #eee; border-right: 1px solid #f0f0f0; vertical-align: middle; }
   tbody tr:nth-child(even) { background: #fafafa; }
   tbody tr:hover { background: #eef2ff; }
   td.num { text-align: center; font-weight: 600; width: 56px; }
   td.d1 { white-space: nowrap; }
+  td.d2 { width: 110px; }
+  td.d3 { width: 150px; }
+  td.url { width: 200px; }
   td.url a { display: inline-flex; align-items: center; gap: 6px; }
   td.url a:hover { color: #3355ff; text-decoration: underline; }
-  td.memo { width: 260px; font-size: 12px; color: #e5484d; }
+  td.memo { width: 200px; font-size: 12px; color: #e5484d; }
   td.type { text-align: center; width: 90px; }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
   .badge.page { background: #e8edff; color: #3355ff; }
@@ -68,7 +71,7 @@
   .st-unused { background: #eee; color: #777; }
   .st-tpl { background: #fff4d6; color: #a86700; }
   .st-backup { background: #f3ede6; color: #8a6a4a; }
-  td.status { width: 200px; }
+  td.status { width: 170px; }
   .st-note { margin-top: 4px; font-size: 12px; color: #666; line-height: 1.45; }
   .st-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 12px; padding: 10px 14px; background: #fff; border: 1px solid #e5e5e5; font-size: 12px; color: #777; }
   .st-legend strong { color: #222; margin-right: 4px; }
@@ -77,9 +80,9 @@
   .select-wrap::after { content: ""; position: absolute; top: 50%; right: 14px; width: 10px; height: 6px; margin-top: -3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 10px 6px; pointer-events: none; transition: transform .2s ease; }
   .select-wrap.is-open::after { transform: rotate(180deg); }
   .tools select { padding: 7px 36px 7px 12px; border: 1px solid #ddd; border-radius: 6px; font: inherit; color: #222; background: #fff; -webkit-appearance: none; appearance: none; cursor: pointer; }
-  td.note { color: #666; }
-  td.desc { width: 300px; line-height: 1.55; color: #333; }
-  td.dep { width: 340px; font-size: 12px; line-height: 1.6; }
+  td.note { width: 200px; color: #666; }
+  td.desc { width: 260px; line-height: 1.55; color: #333; }
+  td.dep { width: 320px; font-size: 12px; line-height: 1.6; }
   .dep dl { display: grid; grid-template-columns: 64px 1fr; gap: 2px 8px; }
   .dep dt { color: #999; white-space: nowrap; }
   .dep dd { overflow-wrap: anywhere; color: #444; }
@@ -89,7 +92,8 @@
   .type-legend { margin-top: 6px; font-size: 11px; font-weight: 400; color: #777; text-align: left; white-space: nowrap; }
   .type-legend p { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
   .type-legend .badge { padding: 0 6px; font-size: 11px; }
-  .dep-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 6px; font-size: 11px; font-weight: 400; }
+  .dep-legend { margin-top: 6px; font-size: 11px; font-weight: 400; color: #777; text-align: left; white-space: nowrap; }
+  .dep-legend p { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
   .dep-legend span { padding: 0 6px; border-radius: 4px; background: #f1f3f7; color: #444; line-height: 1.6; }
   .dep-legend span.cafe { background: #fff; border: 1px solid #e3e3e3; color: #888; }
   .dep-legend span.all { background: #3355ff; color: #fff; }
@@ -107,8 +111,7 @@
     .tabs { padding: 12px 20px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .tabs button { flex: none; padding: 8px 14px; }
     .tools { padding: 10px 20px; }
-    .wrap { padding: 16px; overflow-x: auto; }
-    table { min-width: 1800px; }
+    .wrap { padding: 16px; }
   }
 
   /* 모바일: 표를 카드형으로 */
@@ -140,6 +143,7 @@
     table { min-width: 0; border: 0; background: none; }
     thead { display: none; }
     tbody, tr, td { display: block; }
+    colgroup { display: none; }
     tbody tr { position: relative; margin-bottom: 10px; padding: 14px 14px 10px; background: #fff !important; border: 1px solid #e5e5e5; border-radius: 10px; }
     td { padding: 0; border: 0; width: auto !important; text-align: left !important; }
 
@@ -202,20 +206,22 @@
 <div class="wrap">
   <div class="st-legend" id="stLegend"><strong>노출 상태</strong></div>
   <table>
+    <!-- 열 폭 — 남는 폭은 주요 기능 및 역할(폭 없음)만 받는다 -->
+    <colgroup><col style="width:50px"><col style="width:70px"><col style="width:100px"><col style="width:130px"><col style="width:190px"><col style="width:320px"><col style="width:215px"><col style="width:180px"><col><col style="width:160px"><col style="width:200px"></colgroup>
     <thead>
       <tr>
         <th rowspan="2">No.</th>
         <th colspan="3">화면 및 기능 분류</th>
         <th rowspan="2">소스 파일 경로</th>
-        <th rowspan="2">주요 기능 및 역할</th>
         <th rowspan="2">적용 위치 및 의존 파일
-          <div class="dep-legend"><span>pages · aisoul</span><span class="cafe">카페24 스킨</span><span class="all">레이아웃 공통</span></div>
+          <div class="dep-legend"><p><span>pages · aisoul</span>퍼블리싱 작업 파일 (pages · aisoul 폴더)</p><p><span class="cafe">카페24 스킨</span>카페24 기본 스킨 파일 (data/skin15)</p><p><span class="all">레이아웃 공통</span>공통 레이아웃에 연결되어 전 화면에 적용</p></div>
         </th>
         <th rowspan="2">파일 유형
           <div class="type-legend"><p><span class="badge page">화면</span>주소로 직접 여는 페이지</p><p><span class="badge inc">공통 모듈</span>다른 화면에 @import 되는 조각</p></div>
         </th>
-        <th rowspan="2">노출 상태 / 확인 조건</th>
         <th rowspan="2">화면 확인</th>
+        <th rowspan="2">주요 기능 및 역할</th>
+        <th rowspan="2">노출 상태 / 확인 조건</th>
         <th rowspan="2">참고 및 유의사항</th>
       </tr>
       <tr><th>대분류</th><th>중분류</th><th>소분류</th></tr>
@@ -687,11 +693,11 @@ function render() {
       '<td class="num">' + String(i + 1).padStart(2, '0') + '</td>' +
       '<td class="d d1">' + esc(r[0]) + '</td><td class="d d2">' + esc(r[1]) + '</td><td class="d d3">' + esc(r[2] + (r[3] ? ' · ' + r[3] : '')) + '</td>' +
       '<td class="note" data-label="소스 파일 경로"><span class="root-prefix">' + ROOT + '</span>' + esc(filePath(r)) + '</td>' +
-      '<td class="desc" data-label="주요 기능 및 역할">' + esc(descOf(r)) + '</td>' +
       '<td class="dep" data-label="적용 위치 및 의존 파일">' + depHtml(r) + '</td>' +
       '<td class="type" data-label="파일 유형"><span class="badge ' + r[5] + '">' + TYPE_LABEL[r[5]] + '</span></td>' +
-      '<td class="status" data-label="노출 상태">' + statusHtml(r) + '</td>' +
       '<td class="url" data-label="화면 확인">' + (url ? '<a href="' + esc(url) + '" target="_blank" title="' + esc(url) + '">' + esc(url) + '</a>' : '-') + '</td>' +
+      '<td class="desc" data-label="주요 기능 및 역할">' + esc(descOf(r)) + '</td>' +
+      '<td class="status" data-label="노출 상태">' + statusHtml(r) + '</td>' +
       '<td class="memo" data-label="참고 및 유의사항">' + memoOf(r) + '</td>' +
       '</tr>';
   }).join('') : '<tr><td colspan="11" class="empty">검색 결과가 없습니다.</td></tr>';
