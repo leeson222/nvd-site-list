@@ -57,6 +57,9 @@
   td.url { width: 200px; }
   td.url a { display: inline-flex; align-items: center; gap: 6px; }
   td.url a:hover { color: #3355ff; text-decoration: underline; }
+  td.url .figma { display: block; margin-top: 6px; }
+  td.url a.figma-link { padding: 1px 8px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; color: #444; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  td.url a.figma-link:hover { border-color: #3355ff; color: #3355ff; text-decoration: none; }
   td.memo { width: 200px; font-size: 12px; color: #e5484d; }
   td.type { text-align: center; width: 90px; }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
@@ -366,9 +369,8 @@ var rows = [
   ['메인', '메인 모듈', 'AI 추천 영역', '', 'index.html', 'inc', 'pages/main/ai_suggestion_area.html'],
   ['메인', '메인 모듈', '기획전 (상단)', '', 'index.html', 'inc', 'pages/main/mainPromo.html'],
   ['메인', '메인 모듈', '배너 02', '', 'index.html', 'inc', 'pages/main/mainBanner02.html'],
-  ['메인', '메인 모듈', '기획전 02', '', 'index.html', 'inc', 'pages/main/mainPromo02.html'],
+  ['메인', '메인 모듈', '기획전 (큰 배너이미지)', '', 'index.html', 'inc', 'pages/main/mainPromo02.html'],
   ['메인', '메인 모듈', '리뷰', '', 'index.html', 'inc', 'pages/main/mainReview.html'],
-  ['메인', '메인 모듈', '기획전 (하단)', '', 'index.html', 'inc', 'pages/main/mainPromoLast.html'],
 
   // 서브
   ['서브', '카테고리 메인', 'TV/영상가전 서브메인', '', 'pages/sub/depth1_sub_main.html', 'page', ''],
@@ -388,9 +390,9 @@ var rows = [
   ['프로모션', '이벤트', '상세', '', 'pages/promotion/project_list.html', 'page', 'pages/promotion/event_read.html', 'post'],
   ['프로모션', '이벤트', '상세', '본문 (공통)', 'pages/promotion/project_list.html', 'inc', 'pages/promotion/event_read_body.html', 'post'],
   ['프로모션', '이벤트', '미리보기', '', 'pages/promotion/project_list.html', 'page', 'pages/promotion/event_preview.html', 'post'],
-  ['프로모션', '타임딜', '', '', 'pages/promotion/promo_timedeal.html', 'page', ''],
-  ['프로모션', '다중할인', '안내', '', 'pages/promotion/multi_discount_guide.html', 'page', ''],
-  ['프로모션', '다중할인', '샵', '', 'pages/promotion/multi_discount_shop.html', 'page', ''],
+  ['프로모션', '타임핫딜', '', '', 'pages/promotion/promo_timedeal.html', 'page', ''],
+  ['프로모션', '다품목할인', '안내', '', 'pages/promotion/multi_discount_guide.html', 'page', ''],
+  ['프로모션', '다품목할인', '샵', '', 'pages/promotion/multi_discount_shop.html', 'page', ''],
 
   // 임직원몰
   ['임직원몰', '메인', '', '', 'pages/main/employee_main.html', 'page', 'employee_layout'],
@@ -434,9 +436,8 @@ var HTML_DESC = {
   'pages/main/ai_suggestion_area.html': '메인 AI 추천 영역 — HTML은 마운트 영역(data-ai-curation-main-root)만 정의하고, 추천 콘텐츠는 React로 렌더링 (프론트엔드 개발)',
   'pages/main/mainPromo.html': '메인 상단 기획전 영역 — 상품 영역의 HTML 구조 정의 및 API 연동을 통한 세로형 기획전 출력 (main_promotions.js)',
   'pages/main/mainBanner02.html': '메인 배너 영역 02 (카페24 배너매니저 연동)',
-  'pages/main/mainPromo02.html': '메인 기획전 02 — 가로형 기획전 상품 리스트',
+  'pages/main/mainPromo02.html': '메인 기획전(큰 배너이미지) — 가로형 기획전 상품 리스트',
   'pages/main/mainReview.html': '메인 리뷰 영역(알파리뷰 위젯) — 리뷰가 없으면 pages/main.js가 숨김',
-  'pages/main/mainPromoLast.html': '메인 하단 기획전 영역 — 상품 영역의 HTML 구조 정의 및 API 연동을 통한 기획전 출력 (main_promotions.js)',
   'pages/sub/depth1_sub_main.html': 'TV/영상가전 카테고리 서브메인 — 비주얼, 타임딜, 기획전, MD PICK, 카테고리별 상품',
   'pages/sub/depth2_sub_main.html': '주방가전 카테고리 서브메인 (구성은 depth1과 동일)',
   'pages/sub/depth3_sub_main.html': '생활가전 카테고리 서브메인 (구성은 depth1과 동일)',
@@ -478,6 +479,53 @@ var HTML_DESC = {
   'pages/components/prod_filter.html': '상품 리스트 필터(탭, 모달, 칩) 마크업 — 동작은 filter.js·product_list.js'
 };
 var MEMO = {};
+// 화면 확인 — 피그마 시안 링크 (파일 경로 기준). 화면 주소 아래에 함께 보인다
+var FIGMA = {
+  // 메인 모듈 · AI 검색 영역
+  'pages/main/ai_search_area.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1173-30451&t=0hI4cmoAUEOiY7Gp-1',
+  // 메인 모듈 · 퀵메뉴
+  'pages/main/mainQuick.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1173-30456&t=0hI4cmoAUEOiY7Gp-1',
+  // 메인 모듈 · 타임핫딜
+  'pages/main/mainTimedeal.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1173-30496&t=0hI4cmoAUEOiY7Gp-1',
+  // 메인 모듈 · MD PICK
+  'pages/main/mainMdPick.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1173-30540&t=0hI4cmoAUEOiY7Gp-1',
+  // 메인 모듈 · AI 추천 영역
+  'pages/main/ai_suggestion_area.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1173-30610&t=0hI4cmoAUEOiY7Gp-1',
+  // 메인 모듈 · 기획전 (상단)
+  'pages/main/mainPromo.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1173-30659&t=0hI4cmoAUEOiY7Gp-1',
+  // 메인 모듈 · 기획전 (큰 배너이미지)
+  'pages/main/mainPromo02.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1173-30692&t=0hI4cmoAUEOiY7Gp-1',
+  // 프로모션 · 기획전 리스트
+  'pages/promotion/project_list.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1124-42985&t=0hI4cmoAUEOiY7Gp-1',
+  // 프로모션 · 기획전 상세
+  'pages/promotion/project_detail.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1124-43838&t=0hI4cmoAUEOiY7Gp-1',
+  // 프로모션 · 기획전 상세 본문 (공통)
+  'pages/promotion/project_detail_body.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1124-43838&t=0hI4cmoAUEOiY7Gp-1',
+  // 프로모션 · 이벤트 상세
+  'pages/promotion/event_read.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1124-43572&t=0hI4cmoAUEOiY7Gp-1',
+  // 프로모션 · 이벤트 상세 본문 (공통)
+  'pages/promotion/event_read_body.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1124-43572&t=0hI4cmoAUEOiY7Gp-1',
+  // 프로모션 · 타임핫딜
+  'pages/promotion/promo_timedeal.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1125-67044&t=0hI4cmoAUEOiY7Gp-1',
+  // 프로모션 · 다품목할인 안내
+  'pages/promotion/multi_discount_guide.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1124-42579&t=0hI4cmoAUEOiY7Gp-1',
+  // 프로모션 · 다품목할인 샵
+  'pages/promotion/multi_discount_shop.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1124-43094&t=0hI4cmoAUEOiY7Gp-1',
+  // 임직원몰 · 메인
+  'pages/main/employee_main.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1125-82901&t=0hI4cmoAUEOiY7Gp-1',
+  // 임직원몰 · 이메일 인증 요청
+  'pages/employee/employee-email-auth.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1125-84168&t=0hI4cmoAUEOiY7Gp-1',
+  // 임직원몰 · 메일 발송 완료
+  'pages/employee/employee-email-auth-sent.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1125-84256&t=0hI4cmoAUEOiY7Gp-1',
+  // 임직원몰 · 인증 완료
+  'pages/employee/employee-email-auth-complete.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1125-84296&t=0hI4cmoAUEOiY7Gp-1',
+  // 임직원몰 · 인증 만료
+  'pages/employee/employee-email-auth-expire.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1125-84137&t=0hI4cmoAUEOiY7Gp-1',
+  // 임직원몰 · 인증 메일 양식
+  'pages/employee/employee-form-mail.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1125-84528&t=0hI4cmoAUEOiY7Gp-1',
+  // 폐쇄몰 · 시크릿 코드 입력
+  'pages/private-shop/secret_code_page.html': 'https://www.figma.com/design/StMy3JjgRds3nFz64qIP77/%EB%85%B8%EB%B0%94%EB%94%9C_%EC%99%B8%EB%B6%80%EA%B3%B5%EC%9C%A0%EC%9A%A9?node-id=1125-82857&t=0hI4cmoAUEOiY7Gp-1'
+};
 var LAYOUT_ALL = ['layout/basic/layout.html', 'pages/layout/employee_layout.html'];
 
 function filePath(r) { return /^(pages|aisoul)\//.test(r[6]) ? r[6] : r[4]; }
@@ -536,7 +584,6 @@ var EXPOSE = {
   'pages/main/mainBanner02.html': ['cond', '배너매니저에 배너 등록 필요'],
   'pages/main/mainPromo02.html': ['cond', '메인 노출 기획전 데이터 필요'],
   'pages/main/mainReview.html': ['cond', '알파리뷰 리뷰 데이터 필요 (없으면 섹션 숨김)'],
-  'pages/main/mainPromoLast.html': ['cond', '메인 노출 기획전 데이터 필요'],
   'pages/sub/depth1_sub_main.html': ['always', '타임딜·기획전 섹션은 운영 데이터가 있을 때만 노출'],
   'pages/sub/depth2_sub_main.html': ['always', '타임딜·기획전 섹션은 운영 데이터가 있을 때만 노출'],
   'pages/sub/depth3_sub_main.html': ['always', '타임딜·기획전 섹션은 운영 데이터가 있을 때만 노출'],
@@ -695,7 +742,8 @@ function render() {
       '<td class="note" data-label="소스 파일 경로"><span class="root-prefix">' + ROOT + '</span>' + esc(filePath(r)) + '</td>' +
       '<td class="dep" data-label="적용 위치 및 의존 파일">' + depHtml(r) + '</td>' +
       '<td class="type" data-label="파일 유형"><span class="badge ' + r[5] + '">' + TYPE_LABEL[r[5]] + '</span></td>' +
-      '<td class="url" data-label="화면 확인">' + (url ? '<a href="' + esc(url) + '" target="_blank" title="' + esc(url) + '">' + esc(url) + '</a>' : '-') + '</td>' +
+      '<td class="url" data-label="화면 확인"><div>' + (url ? '<a href="' + esc(url) + '" target="_blank" title="' + esc(url) + '">' + esc(url) + '</a>' : '-') +
+        (FIGMA[filePath(r)] ? '<span class="figma"><a class="figma-link" href="' + esc(FIGMA[filePath(r)]) + '" target="_blank" rel="noopener" title="피그마 시안">Figma 시안 ↗</a></span>' : '') + '</div></td>' +
       '<td class="desc" data-label="주요 기능 및 역할">' + esc(descOf(r)) + '</td>' +
       '<td class="status" data-label="노출 상태">' + statusHtml(r) + '</td>' +
       '<td class="memo" data-label="참고 및 유의사항">' + memoOf(r) + '</td>' +
